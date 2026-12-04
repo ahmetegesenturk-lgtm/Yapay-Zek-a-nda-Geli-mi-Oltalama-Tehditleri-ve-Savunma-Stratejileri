@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TÜBİTAK Siber Güvenlik Platformu | GenAI Oltalama Tehditleri & Savunma Stratejileri</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome İkonları -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        cyber: {
+                            bg: '#070B14',
+                            panel: '#0F172A',
+                            card: '#131C31',
+                            border: '#1E293B',
+                            red: '#E30A17',
+                            blue: '#38BDF8',
+                            emerald: '#10B981',
+                            purple: '#A855F7',
+                            amber: '#F59E0B'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Özel Kaydırma Çubuğu */
+        ::-webkit-scrollbar { width: 7px; height: 7px; }
+        ::-webkit-scrollbar-track { background: #070B14; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        /* Blueprint & Siber Arka Plan Izgarası */
+        .cyber-grid {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+        }
+
+        /* BitB Sürüklenebilir Pencere Stili */
+        .bitb-window {
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(255, 255, 255, 0.15);
+            user-select: none;
+        }
+
+        /* Animasyonlar */
+        @keyframes pulseGlow {
+            0%, 100% { opacity: 0.85; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.02); }
+        }
+        .animate-glow { animation: pulseGlow 3s ease-in-out infinite; }
+
+        @keyframes dashFlow {
+            to { stroke-dashoffset: -24; }
+        }
+        .flow-line {
+            stroke-dasharray: 6;
+            animation: dashFlow 1.2s linear infinite;
+        }
+
+        /* Zihin Haritası Ağaç Bağlantıları */
+        .mindmap-branch {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+</head>
+<body class="bg-cyber-bg text-slate-100 font-sans min-h-screen flex flex-col cyber-grid selection:bg-cyber-red selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- ÜST NAVİGASYON ÇUBUĞU (STICKY HEADER)                                 -->
+    <!-- ===================================================================== -->
+    <header class="bg-cyber-panel/95 backdrop-blur-md border-b border-cyber-border sticky top-0 z-40 shadow-2xl">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="h-16 flex items-center justify-between gap-4">
+                <!-- Marka / Proje Kimliği -->
+                <div class="flex items-center space-x-3 min-w-0">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-red-900 flex items-center justify-center shadow-lg border border-red-500/40 shrink-0">
+                        <i class="fa-solid fa-shield-halved text-white text-lg"></i>
+                    </div>
+                    <div class="truncate">
+                        <div class="flex items-center space-x-2">
+                            <span class="text-[10px] sm:text-xs font-bold tracking-wider uppercase px-2 py-0.5 rounded bg-red-500/20 text-red-400 border border-red-500/30">
+                                TÜBİTAK 2204-A / SİBER GÜVENLİK
+                            </span>
+                            <span class="hidden md:inline-block text-xs font-mono text-sky-400">RAPOR • SUNUM • LAB</span>
+                        </div>
+                        <h1 class="text-sm sm:text-base lg:text-lg font-extrabold text-white tracking-tight truncate">
+                            Yapay Zekâ Çağında Gelişmiş Oltalama Tehditleri ve Savunma Stratejileri
+                        </h1>
+                    </div>
+                </div>
+
+                <!-- Sağ Durum & Bilgi -->
+                <div class="flex items-center space-x-3 shrink-0">
+                    <div class="hidden xl:flex items-center space-x-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs font-mono text-emerald-400">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                        <span>FIDO2 & RAG SAVUNMA AKTİF</span>
+                    </div>
+                    <button onclick="openProjectOverviewModal()" class="p-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 transition" title="Proje Özeti ve Kullanım Rehberi">
+                        <i class="fa-solid fa-circle-info"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4 Ana Platform Sekmesi -->
+            <nav class="flex space-x-1 sm:space-x-2 py-2.5 border-t border-slate-800/80 overflow-x-auto" aria-label="Ana Bölümler">
+                <button onclick="switchMainSection('report')" id="nav-report" class="main-nav-btn flex items-center space-x-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-red-600 text-white shadow-lg shadow-red-950/50">
+                    <i class="fa-solid fa-file-lines"></i>
+                    <span>1. Araştırma Raporu (6 Bölüm)</span>
+                </button>
+                <button onclick="switchMainSection('presentation')" id="nav-presentation" class="main-nav-btn flex items-center space-x-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap text-slate-400 hover:text-white hover:bg-slate-800/80">
+                    <i class="fa-solid fa-display"></i>
+                    <span>2. İnteraktif Sunum (13 Slayt)</span>
+                </button>
+                <button onclick="switchMainSection('simulation')" id="nav-simulation" class="main-nav-btn flex items-center space-x-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap text-slate-400 hover:text-white hover:bg-slate-800/80">
+                    <i class="fa-solid fa-flask-vial"></i>
+                    <span>3. Canlı Simülasyon Laboratuvarı</span>
+                </button>
+                <button onclick="switchMainSection('gallery')" id="nav-gallery" class="main-nav-btn flex items-center space-x-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap text-slate-400 hover:text-white hover:bg-slate-800/80">
+                    <i class="fa-solid fa-diagram-project"></i>
+                    <span>4. Görsel Galeri & Zihin Haritası</span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- ANA İÇERİK KONTEYNERİ                                                 -->
+    <!-- ===================================================================== -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ================================================================= -->
+        <!-- BÖLÜM 1: TÜBİTAK ARAŞTIRMA VE DEĞERLENDİRME RAPORU (6 BÖLÜM)       -->
+        <!-- ================================================================= -->
+        <section id="section-report" class="main-section space-y-6">
+            <!-- Rapor Üst Özet / KPI Kartları -->
+            <div class="bg-cyber-panel border border-cyber-border rounded-2xl p-6 shadow-xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+                    <div>
+                        <span class="text-xs font-mono uppercase tracking-widest text-red-400 font-bold">TÜBİTAK Araştırma ve Değerlendirme Raporu</span>
+                        <h2 class="text-xl sm:text-2xl lg:text-3xl font-extrabold text-white mt-1">
+                            Yapay Zekâ Çağında Gelişmiş Oltalama Tehditleri ve Savunma Stratejileri
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1.5 max-w-4xl">
+                            Üretken Yapay Zekâ (LLM), Browser-in-the-Browser (BitB), Ortadaki Saldırgan (AiTM) mimarileri ve FIDO2/WebAuthn ile Transformer+RAG tabanlı yeni nesil savunma stratejilerinin kapsamlı analizi.
+                        </p>
+                    </div>
+                    <!-- Arama / Hızlı Filtre -->
+                    <div class="w-full lg:w-72 shrink-0">
+                        <div class="relative">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-500 text-xs"></i>
+                            <input type="text" id="report-search" onkeyup="filterReportSections()" placeholder="Rapor içinde ara (ör. FIDO2, AiTM, APWG)..." class="w-full pl-9 pr-4 py-2 bg-slate-900 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- İstatistik KPI Şeridi -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-5">
+                    <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+                        <div class="text-xs font-mono text-slate-400">APWG Q1 2024 ZİRVESİ</div>
+                        <div class="text-xl sm:text-2xl font-black text-sky-400 mt-1">1.003.924</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">Kayıtlı küresel oltalama olayı</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+                        <div class="text-xs font-mono text-slate-400">2025 FİNANSAL KAYIP</div>
+                        <div class="text-xl sm:text-2xl font-black text-red-400 mt-1">&gt;10.3 Milyon $</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">AI destekli doğrudan zarar</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+                        <div class="text-xs font-mono text-slate-400">KLASİK FİLTRE AŞMA</div>
+                        <div class="text-xl sm:text-2xl font-black text-amber-400 mt-1">%99</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">LLM metinlerinin SEG atlatma oranı</div>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+                        <div class="text-xs font-mono text-slate-400">HİBRİT AI TESPİT GÜCÜ</div>
+                        <div class="text-xl sm:text-2xl font-black text-emerald-400 mt-1">%97.8</div>
+                        <div class="text-[11px] text-slate-400 mt-0.5">RoBERTa+DistilBERT Doğruluk (0.991 AUC)</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Rapor İçeriği: Sol İçindekiler + Sağ Bölüm Kartları -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Sol: Hızlı Bölüm Navigasyonu (3 Kolon) -->
+                <aside class="lg:col-span-3 bg-cyber-panel border border-cyber-border rounded-2xl p-4 sticky top-32 space-y-1.5">
+                    <div class="text-xs font-mono uppercase text-slate-400 font-bold px-2 pb-2 border-b border-slate-800">
+                        Rapor Bölümleri
+                    </div>
+                    <a href="#rep-sec-1" class="block px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">1. Tehdit Peyzajı ve AI Kırılması</a>
+                    <a href="#rep-sec-2" class="block px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">2. LLM Vektörlerinin Anatomisi</a>
+                    <a href="#rep-sec-3" class="block px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">3. BitB ve AiTM Proxy Mimarileri</a>
+                    <a href="#rep-sec-4" class="block px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">4. Psikolojik ve Davranışsal Zaafiyet</a>
+                    <a href="#rep-sec-5" class="block px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">5. Yeni Nesil Savunma Mimarileri</a>
+                    <a href="#rep-sec-6" class="block px-3 py-2 rounded-lg text-xs font-medium text-slate-300 hover:bg-slate-800 hover:text-white transition">6. TÜBİTAK Stratejik Eylem Planı</a>
+                </aside>
+
+                <!-- Sağ: Detaylı Rapor Metinleri ve Tablolar (9 Kolon) -->
+                <div id="report-articles-container" class="lg:col-span-9 space-y-6">
+
+                    <!-- BÖLÜM 1 -->
+                    <article id="rep-sec-1" class="report-card bg-cyber-panel border border-cyber-border rounded-2xl p-6 space-y-4 shadow-lg">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-8 h-8 rounded-lg bg-red-500/20 text-red-400 font-mono font-bold text-sm flex items-center justify-center border border-red-500/30">01</span>
+                            <h3 class="text-lg sm:text-xl font-bold text-white">Tehdit Peyzajının Evrimi ve Yapay Zekâ Kırılması</h3>
+                        </div>
+                        <div class="text-sm text-slate-300 leading-relaxed space-y-3">
+                            <p>
+                                Siber güvenlik ekosistemi, Üretken Yapay Zekâ (GenAI) ve Büyük Dil Modellerinin (LLM) hızlı biçimde yaygınlaşmasıyla niteliksel bir kırılma yaşamaktadır. Geleneksel sosyal mühendislik ve oltalama (phishing) saldırıları, tarihsel süreçte belirgin yazım hataları, bozuk dil bilgisi yapıları, jenerik hitap tarzları ve yapay panik uyandırma söylemleri üzerinden kolaylıkla tespit edilebilmekteydi. Ancak <strong>GPT-4, Claude ve Llama</strong> gibi gelişmiş dil modellerinin tehdit aktörleri tarafından benimsenmesi, hedef odaklı oltalama (spear-phishing) metinlerinin gramer açısından kusursuz, doğal üslupta ve bağlama tam uyumlu bir ikna kabiliyetiyle ölçeklenebilir biçimde üretilmesine imkân tanımıştır.
+                            </p>
+                            <p>
+                                Saldırı yüzeyindeki bu genişleme, küresel istatistiksel verilerle de açıkça ortaya konmaktadır. <strong>Anti-Phishing Working Group (APWG)</strong> verilerine göre oltalama saldırıları, 2024 yılının ilk çeyreğinde <strong>1.003.924</strong> kayıtlı olay ile tarihi bir zirveye ulaşmıştır. Yapay zekâ destekli oltalama operasyonlarının neden olduğu doğrudan finansal kayıpların 2025 yılı itibarıyla <strong>10,3 milyon doları</strong> aştığı raporlanmaktadır. Yapılan akademik çalışmalarda, LLM ile üretilen oltalama e-postalarının tıklanma oranlarının deneyimli insan sosyal mühendisleri tarafından hazırlanan e-postalarla istatistiksel olarak eşit seviyeye geldiği, geleneksel e-posta filtrelerini aşma oranlarının ise <strong>%99'a yaklaştığı</strong> gösterilmiştir.
+                            </p>
+                            <div class="p-4 rounded-xl bg-red-950/30 border-l-4 border-red-500 text-slate-200 text-xs sm:text-sm">
+                                <strong class="text-red-400">Kritik Tehdit Tespiti:</strong> Üretken yapay zekâ, oltalama saldırılarının hem kalitesini hem de ölçeğini eşzamanlı olarak artırmış; teknik ve dilsel bariyerleri düşürerek nitelikli spear-phishing eylemlerini kitlesel seviyede otomatize edilebilir hale getirmiştir.
+                            </div>
+                            <p>
+                                Metinsel ikna kabiliyetindeki bu artışa, kullanıcı arayüzü düzeyinde uygulanan gelişmiş aldatmaca (advanced deception) teknikleri eşlik etmektedir. Tarayıcı içinde tarayıcı simülasyonu sağlayan <strong>Browser-in-the-Browser (BitB)</strong> saldırıları ve Ters Proxy tabanlı Ortadaki Saldırgan (<strong>Adversary-in-the-Middle - AiTM</strong>) mimarileri, kullanıcılara meşru alan adlarını ve SSL sertifikalarını birebir taklit eden sahte giriş ekranları sunmaktadır. Bu durum, bilişsel yükü yüksek olan ve dijital okuryazarlığı henüz teknik olgunluğa erişmemiş lise öğrencileri ile günlük kullanıcıların geleneksel görsel denetim yöntemleriyle (alan adı kontrolü, kilit simgesi taraması vb.) saldırıları ayırt etmesini imkânsız hale getirmektedir.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- BÖLÜM 2 -->
+                    <article id="rep-sec-2" class="report-card bg-cyber-panel border border-cyber-border rounded-2xl p-6 space-y-4 shadow-lg">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-8 h-8 rounded-lg bg-purple-500/20 text-purple-400 font-mono font-bold text-sm flex items-center justify-center border border-purple-500/30">02</span>
+                            <h3 class="text-lg sm:text-xl font-bold text-white">Yapay Zekâ Destekli Oltalama Vektörlerinin Anatomisi ve Dilsel Kusursuzluk</h3>
+                        </div>
+                        <div class="text-sm text-slate-300 leading-relaxed space-y-3">
+                            <p>
+                                Yapay zekâ destekli oltalama saldırılarını geleneksel yöntemlerden ayıran temel unsur, metin üretim sürecindeki semantik esneklik ve bağlamsal derinliktir. Saldırganlar, LLM'lere uyguladıkları komut mühendisliği (prompt engineering) teknikleriyle kurumsal kimlik bürünme, eş sesli/harf ikamesi (<strong>homoglyphs</strong>) ve dinamik cümle yapılandırma yöntemlerini otomatize etmektedir.
+                            </p>
+                            <p>
+                                Akademik literatürde geliştirilen <strong>Phishing Evolution Framework (PEEK)</strong> üzerindeki araştırmalar, LLM tabanlı oltalama e-postalarının davranışsal niteliklerini detaylı biçimde ortaya koymaktadır. Geleneksel oltalamada sıklıkla kullanılan kıtlık ve aciliyet temaları, LLM metinlerinde yerini daha nötr, otantik duyulan ve otoriteye uyumu tetikleyen anlatılara bırakmaktadır. Bu metinler daha düşük belirsizlik (<strong>perplexity</strong>) oranına sahip olduğundan, kelime ve imza bazlı engel listeleri (block-list) veya kural tabanlı e-posta güvenlik geçitleri (SEG) tarafından tespit edilememektedir.
+                            </p>
+
+                            <!-- Karşılaştırma Tablosu 1 -->
+                            <div class="overflow-x-auto rounded-xl border border-slate-800 my-4">
+                                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                    <thead>
+                                        <tr class="bg-slate-900 text-slate-200 border-b border-slate-800">
+                                            <th class="p-3.5 font-bold">İnceleme Parametresi</th>
+                                            <th class="p-3.5 font-bold text-amber-400">Geleneksel Oltalama Saldırıları</th>
+                                            <th class="p-3.5 font-bold text-purple-400">LLM Destekli Gelişmiş Oltalama</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-800/80 bg-slate-900/40">
+                                        <tr>
+                                            <td class="p-3.5 font-semibold text-white">Dilbilgisi ve Stil</td>
+                                            <td class="p-3.5 text-slate-400">Sık yazım hataları, bozuk cümle yapıları, hatalı çeviri izleri.</td>
+                                            <td class="p-3.5 text-slate-200">Doğal dil işleme ile üretilmiş, akıcı, gramer açısından kusursuz üslup.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3.5 font-semibold text-white">Bağlamsal Uyum</td>
+                                            <td class="p-3.5 text-slate-400">Jenerik, kitlelere yönelik kitlesel e-posta içeriği.</td>
+                                            <td class="p-3.5 text-slate-200">Kurumsal hiyerarşiyi ve hedef kişiyi içeren kişiselleştirilmiş bağlam.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3.5 font-semibold text-white">Psikolojik Manipülasyon</td>
+                                            <td class="p-3.5 text-slate-400">Yüksek dozda tehdit, korku ve aşırı aciliyet baskısı.</td>
+                                            <td class="p-3.5 text-slate-200">Nötr, resmi, otoriteye güven telkin eden ikna dili.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3.5 font-semibold text-white">Geleneksel Filtre Başarısı</td>
+                                            <td class="p-3.5 text-slate-400">Anahtar kelime ve imza bazlı filtrelerce yüksek oranda yakalanır.</td>
+                                            <td class="p-3.5 text-red-300 font-semibold">Semantik derinlik sayesinde kural tabanlı sistemleri %99 oranında atlatır.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3.5 font-semibold text-white">Üretim Ölçeklenebilirliği</td>
+                                            <td class="p-3.5 text-slate-400">Manuel hazırlık gerektirir; kaliteli spear-phishing maliyetlidir.</td>
+                                            <td class="p-3.5 text-slate-200">LLM otomasyonu ile saniyeler içinde binlerce benzersiz metin.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <p>
+                                Eğitim kurumları ve büyük kuruluşlar üzerinde gerçekleştirilen <strong>11 aylık saha araştırmaları</strong>, kurum içi yanal (lateral) spear-phishing saldırılarının tehlikesini doğrulamaktadır. Yaklaşık <strong>9.000 çalışanı</strong> kapsayan bu saha deneylerinde, yönetici, öğretmen veya idari departman kılığına girilerek atılan e-postaların güvenlik filtrelerinden sıyrılma oranı <strong>%5</strong> seviyesindeyken, bu e-postaları alan kullanıcıların <strong>%7,42'sinin</strong> kimlik bilgilerini sahte sistemlere teslim ettiği saptanmıştır. Saldırı kampanyalarının ortalama yaşam döngüsünün yalnızca <strong>21 saat</strong> sürmesi, statik engelleme listelerinin kriz anında etkisiz kaldığını göstermektedir.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- BÖLÜM 3 -->
+                    <article id="rep-sec-3" class="report-card bg-cyber-panel border border-cyber-border rounded-2xl p-6 space-y-4 shadow-lg">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-8 h-8 rounded-lg bg-sky-500/20 text-sky-400 font-mono font-bold text-sm flex items-center justify-center border border-sky-500/30">03</span>
+                            <h3 class="text-lg sm:text-xl font-bold text-white">Gelişmiş Arayüz Aldatmacaları: BitB ve AiTM Proxy Mimarileri</h3>
+                        </div>
+                        <div class="text-sm text-slate-300 leading-relaxed space-y-3">
+                            <p>
+                                <strong>Browser-in-the-Browser (BitB)</strong> tekniği, saldırganın kontrolündeki web sayfası içerisinde HTML, CSS ve JavaScript kullanarak sahte bir pencere nesnesi (pop-up) oluşturması esasına dayanmaktadır. Genellikle Google, Microsoft veya Apple Tekli Oturum Açma (SSO) ekranlarını taklit eden bu pop-up pencereleri; hareket ettirilebilir başlık çubukları, pencere boyutlandırma butonları ve SSL kilit simgesine sahip sahte bir URL çubuğu barındırır. Yapılan son çalışmalar, BitB tekniklerinin QR kod saldırılarıyla (<strong>Quishing</strong>) birleştirildiğini ve LLM API'leri aracılığıyla kullanıcının adına özel dinamik pop-up içeriği üretecek şekilde otomatikleştirildiğini göstermektedir.
+                            </p>
+                            <p>
+                                BitB arayüzü görsel doğrulamayı aşarken, arka planda çalışan Ters Proxy araçları (<strong>Evilginx 3, Tycoon 2FA, EvilProxy</strong>) kimlik doğrulama sürecini ele geçirmektedir. Ortadaki Saldırgan (<strong>AiTM</strong>) mimarisi meşru sunucu ile kullanıcı arasında canlı bir köprü işlevi görür. Süreç sonunda IdP tarafından üretilen geçerli oturum çerezi (session cookie/token - örneğin <code class="text-amber-300 bg-slate-800 px-1.5 py-0.5 rounded">ESTSAUTH</code>) AiTM proxy tarafından yakalanır. Böylece saldırgan, kullanıcının parolasını ve ikincil doğrulama adımını aşarak doğrudan yetkilendirilmiş oturuma erişim sağlar.
+                            </p>
+
+                            <!-- Teknik Matris Tablosu -->
+                            <div class="overflow-x-auto rounded-xl border border-slate-800 my-4">
+                                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                    <thead>
+                                        <tr class="bg-slate-900 text-slate-200 border-b border-slate-800">
+                                            <th class="p-3.5 font-bold">Teknik Parametre</th>
+                                            <th class="p-3.5 font-bold text-sky-400">Browser-in-the-Browser (BitB)</th>
+                                            <th class="p-3.5 font-bold text-red-400">Adversary-in-the-Middle (AiTM)</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-800/80 bg-slate-900/40">
+                                        <tr>
+                                            <td class="p-3.5 font-semibold text-white">Saldırı Mekanizması</td>
+                                            <td class="p-3.5 text-slate-300">DOM tabanlı sahte tarayıcı içi pop-up penceresi simülasyonu.</td>
+                                            <td class="p-3.5 text-slate-300">Gerçek zamanlı trafiği ileten ters proxy (reverse proxy) kurulumu.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3.5 font-semibold text-white">Hedef Alınan Varlık</td>
+                                            <td class="p-3.5 text-slate-300">Kullanıcı kimlik bilgileri (Kullanıcı adı, Parola, SSO verileri).</td>
+                                            <td class="p-3.5 text-slate-300">Oturum çerezleri ve yetkilendirme anahtarları (Session Tokens).</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3.5 font-semibold text-white">Görsel Taklit Yeteneği</td>
+                                            <td class="p-3.5 text-slate-300">Sahte URL çubuğu, kilit ikonu ve pencere kontrolleri içerir.</td>
+                                            <td class="p-3.5 text-slate-300">Meşru sitenin canlı arayüzünü birebir yansıtır.</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3.5 font-semibold text-white">MFA Aşma Yeteneği</td>
+                                            <td class="p-3.5 text-slate-300">Dolaylı (Kullanıcıdan OTP kodunu girmesini isteyerek).</td>
+                                            <td class="p-3.5 text-red-300 font-semibold">Doğrudan (Oturum anahtarını canlı akışta yakalayarak).</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3.5 font-semibold text-white">Manuel Tespit İmkânı</td>
+                                            <td class="p-3.5 text-slate-300">Pop-up penceresini ekran dışına sürüklemeye çalışmak.</td>
+                                            <td class="p-3.5 text-slate-300">Ağ trafiğinde IP ve domain uyuşmazlığı analizi.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- BÖLÜM 4 -->
+                    <article id="rep-sec-4" class="report-card bg-cyber-panel border border-cyber-border rounded-2xl p-6 space-y-4 shadow-lg">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 font-mono font-bold text-sm flex items-center justify-center border border-amber-500/30">04</span>
+                            <h3 class="text-lg sm:text-xl font-bold text-white">Lise Öğrencileri ve Günlük Kullanıcıların Psikolojik ve Davranışsal Hassasiyetleri</h3>
+                        </div>
+                        <div class="text-sm text-slate-300 leading-relaxed space-y-3">
+                            <p>
+                                Güvenlik sistemleri tarafından kullanıcılara sunulan statik e-posta uyarı bantları (<em>"Bu mesaj kurum dışından gelmiştir"</em>) veya tarayıcı güvenlik uyarıları, zamanla zihinsel bir kanıksama yaratmaktadır. <strong>Uyarı yorgunluğu (warning fatigue)</strong> olarak adlandırılan bu olgu, kullanıcıların potansiyel risk sinyallerini otomatik olarak göz ardı etmesine sebep olmaktadır.
+                            </p>
+                            <p>
+                                Özellikle lise çağındaki gençler ve günlük kullanıcılar, dijital etkileşimlerini ağırlıklı olarak mobil cihazlar üzerinden gerçekleştirmektedir. Mobil tarayıcılar, ekran alanını verimli kullanmak adına varsayılan olarak adres çubuğunu gizlemekte veya etki alanının yalnızca bir kısmını göstermektedir. Bu durum, URL tabanlı alan adı doğrulamasını işlevsiz kılmaktadır. Ayrıca, popüler uygulamalara <em>"Google ile Giriş Yap"</em> veya <em>"Apple ile Bağlan"</em> biçimindeki Tekli Oturum Açma (SSO) kolaylığına alışmış olan kullanıcılar, BitB pop-up ekranlarını sorgulamadan onaylama eğilimi sergilemektedir.
+                            </p>
+                            <p>
+                                Türkiye kurumsal çerçevesinde <strong>Bilgi Teknolojileri ve İletişim Kurumu (BTK)</strong>, <strong>Ulusal Siber Olaylara Müdahale Merkezi (USOM)</strong> ve <strong>BTK Akademi</strong> bünyesinde farkındalık projeleri yürütülmekte, gençlik kampları ve <em>"Siber Güvenilir Kullanıcı"</em> eğitimleri düzenlenmektedir. Ancak mevcut lise müfredatları ve genel toplumsal farkındalık içerikleri, yapay zekâ ile kusursuzlaştırılmış dilsel oltalamalar ve BitB/AiTM gibi ileri arayüz aldatmacaları karşısında güncellenmeye ihtiyaç duymaktadır.
+                            </p>
+                        </div>
+                    </article>
+
+                    <!-- BÖLÜM 5 -->
+                    <article id="rep-sec-5" class="report-card bg-cyber-panel border border-cyber-border rounded-2xl p-6 space-y-4 shadow-lg">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-8 h-8 rounded-lg bg-emerald-500/20 text-emerald-400 font-mono font-bold text-sm flex items-center justify-center border border-emerald-500/30">05</span>
+                            <h3 class="text-lg sm:text-xl font-bold text-white">Yeni Nesil Teknik ve Kurumsal Savunma Mimarileri</h3>
+                        </div>
+                        <div class="text-sm text-slate-300 leading-relaxed space-y-4">
+                            <div>
+                                <h4 class="font-bold text-emerald-400 mb-1">5.1. Kriptografik Köken Bağlama ve FIDO2 / WebAuthn Standartları</h4>
+                                <p>
+                                    Oltalama saldırılarına ve AiTM ters proxy tekniklerine karşı matematiksel kesinlikte koruma sağlayan yegâne yöntem, <strong>FIDO2 ve WebAuthn</strong> standartlarına dayalı oltalama dirençli (phishing-resistant) kimlik doğrulama altyapılarıdır. <strong>Köken Bağlama (Origin Binding)</strong> prensibi uyarınca kullanıcı sahte bir etki alanına yönlendirildiğinde Authenticator gelen istekteki etki alanı ile cihazda saklanan etki alanını karşılaştırır ve uyuşmazlık durumunda doğrulama yanıtı üretmeyi reddeder (<strong>Origin Mismatch</strong>).
+                                </p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-sky-400 mb-1">5.2. Transformer ve RAG Tabanlı Yapay Zekâ Tespit Sistemleri</h4>
+                                <p>
+                                    Domain-adaptive olarak fine-tune edilmiş <strong>RoBERTa ve DistilBERT</strong> kodlayıcılarını dikkat ağırlıklı bir birleşim katmanı (attention-weighted fusion) ile entegre eden hibrit modeller; <strong>15.000 etiketli mesaj</strong> üzerinde yapılan testlerde <strong>%97,8 doğruluk, %97,5 F1-skoru ve 0,991 AUC</strong> değerine ulaşmıştır. Kurumsal veri tabanlarını <strong>Retrieval-Augmented Generation (RAG)</strong> mimarisiyle entegre eden tespit sistemleri, kullanıcı bağlamı açısından anomalileri dinamik olarak belirleyebilmektedir.
+                                </p>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-purple-400 mb-1">5.3. E-posta Güvenliğinde Sıfır Güven (Zero Trust) Mimarisi</h4>
+                                <p>
+                                    Kurumsal e-posta altyapılarında <strong>DMARC</strong> politikası <code class="text-purple-300 bg-slate-800 px-1.5 py-0.5 rounded">p=reject</code> seviyesine çekilmeli; <strong>SPF ve DKIM</strong> yapılandırmaları eksiksiz duruma getirilmelidir. SIEM ve SOAR platformları üzerinden coğrafi tutarsızlıklar ve anormal IP erişimleri izlenerek şüpheli aktif oturumlar otomatik olarak iptal edilmelidir.
+                                </p>
+                            </div>
+
+                            <!-- Kimlik Doğrulama Yöntemleri Karşılaştırma Tablosu -->
+                            <div class="overflow-x-auto rounded-xl border border-slate-800 mt-4">
+                                <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                                    <thead>
+                                        <tr class="bg-slate-900 text-slate-200 border-b border-slate-800">
+                                            <th class="p-3.5 font-bold">Güvenlik Yöntemi</th>
+                                            <th class="p-3.5 font-bold">Standart Oltalama</th>
+                                            <th class="p-3.5 font-bold">LLM Metinleri</th>
+                                            <th class="p-3.5 font-bold">BitB Arayüzü</th>
+                                            <th class="p-3.5 font-bold">AiTM Proxy</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-slate-800/80 bg-slate-900/40">
+                                        <tr>
+                                            <td class="p-3.5 font-semibold text-white">Geleneksel Parola</td>
+                                            <td class="p-3.5 text-red-400">Etkisiz</td>
+                                            <td class="p-3.5 text-red-400">Etkisiz</td>
+                                            <td class="p-3.5 text-red-400">Etkisiz</td>
+                                            <td class="p-3.5 text-red-400">Etkisiz</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3.5 font-semibold text-white">SMS / TOTP 2FA</td>
+                                            <td class="p-3.5 text-amber-300">Kısmen Etkili</td>
+                                            <td class="p-3.5 text-red-400">Etkisiz</td>
+                                            <td class="p-3.5 text-amber-300">Zayıf Koruma</td>
+                                            <td class="p-3.5 text-red-400">Etkisiz (Bypass)</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3.5 font-semibold text-white">Push Bildirimi</td>
+                                            <td class="p-3.5 text-amber-300">Orta Etkili</td>
+                                            <td class="p-3.5 text-amber-300">Zayıf Koruma</td>
+                                            <td class="p-3.5 text-amber-300">Zayıf Koruma</td>
+                                            <td class="p-3.5 text-red-400">Etkisiz (Fatigue)</td>
+                                        </tr>
+                                        <tr class="bg-emerald-950/25">
+                                            <td class="p-3.5 font-bold text-emerald-300">FIDO2 / WebAuthn</td>
+                                            <td class="p-3.5 text-emerald-400 font-bold">Tam Korumalı</td>
+                                            <td class="p-3.5 text-emerald-400 font-bold">Tam Korumalı</td>
+                                            <td class="p-3.5 text-emerald-400 font-bold">Tam Korumalı</td>
+                                            <td class="p-3.5 text-emerald-400 font-bold">Tam Korumalı</td>
+                                        </tr>
+                                        <tr>
+                                            <td class="p-3.5 font-semibold text-sky-300">RAG/Transformer Filtre</td>
+                                            <td class="p-3.5 text-sky-400">Yüksek Koruma</td>
+                                            <td class="p-3.5 text-sky-400">Yüksek Koruma</td>
+                                            <td class="p-3.5 text-slate-500">Uygulanamaz</td>
+                                            <td class="p-3.5 text-slate-500">Uygulanamaz</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- BÖLÜM 6 -->
+                    <article id="rep-sec-6" class="report-card bg-cyber-panel border border-cyber-border rounded-2xl p-6 space-y-4 shadow-lg">
+                        <div class="flex items-center space-x-3">
+                            <span class="w-8 h-8 rounded-lg bg-red-500/20 text-red-400 font-mono font-bold text-sm flex items-center justify-center border border-red-500/30">06</span>
+                            <h3 class="text-lg sm:text-xl font-bold text-white">TÜBİTAK ve Ulusal Siber Güvenlik Ekosistemi İçin Stratejik Eylem Planı</h3>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+                            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+                                <div class="text-xs font-mono text-emerald-400 font-bold">EYLEM 01 // KİMLİK DOĞRULAMA</div>
+                                <h4 class="font-bold text-white text-sm">FIDO2 ve Passkey Standartlarına Geçiş Ulusal Programı</h4>
+                                <p class="text-xs text-slate-400 leading-relaxed">
+                                    Kamu kurumları, kritik altyapılar, e-devlet ve eğitim sistemlerinde SMS/TOTP tabanlı doğrulama kademeli kaldırılmalı; FIDO2/WebAuthn tabanlı Passkey ve donanımsal anahtarlar zorunlu standart haline getirilmelidir.
+                                </p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+                                <div class="text-xs font-mono text-sky-400 font-bold">EYLEM 02 // EĞİTİM VE MÜFREDAT</div>
+                                <h4 class="font-bold text-white text-sm">Dönüştürülmüş ve Uygulamalı Siber Hijyen Eğitimi</h4>
+                                <p class="text-xs text-slate-400 leading-relaxed">
+                                    BTK Akademi ve MEB iş birliğiyle lise müfredatlarına oyunlaştırılmış simülasyonlar, yapay zekâ okuryazarlığı, BitB/AiTM aldatmacaları ve Quishing risklerini tanıtan interaktif laboratuvar dersleri entegre edilmelidir.
+                                </p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+                                <div class="text-xs font-mono text-purple-400 font-bold">EYLEM 03 // MİLLİ YAPAY ZEKÂ AR-GE</div>
+                                <h4 class="font-bold text-white text-sm">Yerli Transformer ve RAG Destekli E-posta Güvenlik Geçidi</h4>
+                                <p class="text-xs text-slate-400 leading-relaxed">
+                                    TÜBİTAK BİLGEM bünyesinde Türkçe dil yapısına uygun fine-tune edilmiş RoBERTa/DistilBERT hibrit mimarileri ve RAG tabanlı semantik analiz motorları geliştirilerek milli sistemlere entegre edilmelidir.
+                                </p>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-1.5">
+                                <div class="text-xs font-mono text-red-400 font-bold">EYLEM 04 // SIFIR GÜVEN MİMARİSİ</div>
+                                <h4 class="font-bold text-white text-sm">Ulusal Sıfır Güven (Zero Trust) E-posta ve Kimlik Mimarisi</h4>
+                                <p class="text-xs text-slate-400 leading-relaxed">
+                                    DMARC p=reject politikası zorunlu kılınmalı, Koşullu Erişim (Conditional Access) ile cihaz sağlığı doğrulanmalı ve AiTM oturum hırsızlıklarına karşı SOAR üzerinden dinamik oturum sonlandırma protokolleri uygulanmalıdır.
+                                </p>
+                            </div>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- BÖLÜM 2: İNTERAKTİF SUNUM OYNATICISI (13 SLAYT)                    -->
+        <!-- ================================================================= -->
+        <section id="section-presentation" class="main-section hidden space-y-5">
+            <!-- Sunum Üst Kontrol Çubuğu -->
+            <div class="bg-cyber-panel border border-cyber-border rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-xl">
+                <div>
+                    <span class="text-xs font-mono uppercase text-sky-400 font-bold">Tehdit İstihbaratı ve Analiz Sunumu // BitB & AiTM</span>
+                    <h2 id="slide-header-title" class="text-lg sm:text-xl font-bold text-white mt-0.5">
+                        Slayt 1 / 13: Tehdit İstihbaratı ve Analiz Raporu
+                    </h2>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <button onclick="prevSlide()" class="px-3.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold border border-slate-700 transition flex items-center">
+                        <i class="fa-solid fa-chevron-left mr-1.5"></i>Önceki
+                    </button>
+                    <span id="slide-counter-badge" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 font-mono text-xs text-sky-400 font-bold">
+                        01 / 13
+                    </span>
+                    <button onclick="nextSlide()" class="px-3.5 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-semibold shadow transition flex items-center">
+                        Sonraki<i class="fa-solid fa-chevron-right ml-1.5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Ana Slayt Sahnesi (16:9 Oranlı Blueprint Tasarım) -->
+            <div class="bg-[#F3F2EE] text-slate-900 rounded-2xl border-4 border-slate-800 shadow-2xl overflow-hidden relative">
+                <!-- Blueprint Arka Plan Çizgileri -->
+                <div class="absolute inset-0 pointer-events-none opacity-25" style="background-image: linear-gradient(#94a3b8 1px, transparent 1px), linear-gradient(90deg, #94a3b8 1px, transparent 1px); background-size: 24px 24px;"></div>
+                
+                <!-- Slayt Dinamik İçerik Alanı -->
+                <div id="slide-canvas" class="relative z-10 p-6 sm:p-10 min-h-[460px] flex flex-col justify-between">
+                    <!-- JS ile 13 slayt dinamik olarak çizilecek -->
+                </div>
+
+                <!-- Slayt Alt Bilgi Çubuğu -->
+                <div class="relative z-10 bg-slate-900 text-slate-300 px-6 py-2.5 flex items-center justify-between text-xs font-mono">
+                    <span>TÜBİTAK Araştırma Sunumu • Klavye Sağ/Sol Ok Tuşları ile Gezinebilirsiniz</span>
+                    <span class="text-sky-400">BitB_Oltalama_Tehdit_Analizi</span>
+                </div>
+            </div>
+
+            <!-- Slayt Küçük Resim (Thumbnail) Seçici Şeridi -->
+            <div id="slide-thumbnails" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 lg:grid-cols-13 gap-2 pt-1">
+                <!-- JS ile 13 slayt butonu oluşturulacak -->
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- BÖLÜM 3: CANLI SİBER GÜVENLİK SİMÜLASYON LABORATUVARI             -->
+        <!-- ================================================================= -->
+        <section id="section-simulation" class="main-section hidden space-y-6">
+            <!-- Laboratuvar Alt Sekmeleri -->
+            <div class="bg-cyber-panel border border-cyber-border rounded-2xl p-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xl">
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="switchLabModule(1)" id="lab-tab-1" class="lab-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-sky-600 text-white shadow transition">
+                        Modül 1: LLM vs Geleneksel Oltalama
+                    </button>
+                    <button onclick="switchLabModule(2)" id="lab-tab-2" class="lab-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                        Modül 2: BitB Arayüz Aldatmacası
+                    </button>
+                    <button onclick="switchLabModule(3)" id="lab-tab-3" class="lab-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                        Modül 3: AiTM Proxy vs FIDO2
+                    </button>
+                </div>
+                <div class="flex items-center space-x-2 text-xs font-mono text-slate-400">
+                    <span>Lab İlerlemesi:</span>
+                    <span id="lab-progress-text" class="text-emerald-400 font-bold">1 / 3 Modül</span>
+                </div>
+            </div>
+
+            <!-- LAB MODÜL 1: LLM vs GELENEKSEL OLTALAMA -->
+            <div id="lab-module-1" class="lab-module space-y-6">
+                <div class="bg-cyber-panel border border-cyber-border rounded-2xl p-6 shadow-xl">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-mono uppercase text-sky-400 font-bold">Deney 01 // Semantik ve Dilsel Evrim</span>
+                            <h3 class="text-xl font-bold text-white mt-1">Geleneksel Oltalama vs. LLM Destekli Spear-Phishing</h3>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                                İki farklı saldırı e-postasını karşılaştırın ve <strong>Hibrit RoBERTa/DistilBERT + RAG</strong> güvenlik geçidinin semantik analizini çalıştırın.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="loadEmailScenario('traditional')" id="btn-scen-trad" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 hover:bg-amber-500/30 transition">
+                                <i class="fa-solid fa-triangle-exclamation mr-1.5"></i>Senaryo A: Geleneksel Spam
+                            </button>
+                            <button onclick="loadEmailScenario('llm')" id="btn-scen-llm" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-purple-600 text-white border border-purple-400/40 shadow transition">
+                                <i class="fa-solid fa-robot mr-1.5"></i>Senaryo B: LLM Spear-Phishing
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- E-posta İstemcisi -->
+                    <div class="lg:col-span-7 bg-cyber-panel border border-cyber-border rounded-2xl overflow-hidden shadow-xl flex flex-col">
+                        <div class="bg-slate-900 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                                <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                                <span class="text-xs font-mono text-slate-400 ml-2">Kurumsal E-Posta İstemcisi</span>
+                            </div>
+                            <span id="email-tag" class="text-xs font-mono px-2.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                                LLM Üretimi (GPT-4/Claude)
+                            </span>
+                        </div>
+                        <div class="p-5 bg-slate-800/40 border-b border-slate-800 space-y-2 text-sm">
+                            <div><span class="text-slate-400 text-xs">Kimden:</span> <span id="email-sender" class="font-semibold text-white ml-1"></span></div>
+                            <div><span class="text-slate-400 text-xs">Kime:</span> <span class="text-slate-300 text-xs ml-1">ogrenci.arastirmaci@lise.k12.tr</span></div>
+                            <div><span class="text-slate-400 text-xs">Konu:</span> <span id="email-subject" class="font-bold text-white ml-1"></span></div>
+                            <div class="mt-2 p-2 rounded bg-amber-950/40 border border-amber-700/40 text-xs text-amber-200/90 flex items-center justify-between">
+                                <span><i class="fa-solid fa-circle-info text-amber-400 mr-1.5"></i>DİKKAT: Bu ileti kurum dışından gelmektedir.</span>
+                                <span class="text-[10px] font-mono text-amber-400">Uyarı Yorgunluğu Etkisi</span>
+                            </div>
+                        </div>
+                        <div id="email-body" class="p-6 text-slate-200 text-sm leading-relaxed space-y-4 flex-grow bg-slate-900/30"></div>
+                        <div class="p-4 bg-slate-900 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                            <button onclick="runTransformerAnalysis()" class="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white font-semibold text-sm shadow-lg transition">
+                                <i class="fa-solid fa-microchip mr-2"></i>Hibrit Transformer & RAG Analizini Çalıştır
+                            </button>
+                            <button onclick="switchLabModule(2)" class="w-full sm:w-auto px-4 py-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700 transition">
+                                Bağlantıya Tıkla (BitB Testi) <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Tespit Sonuç Paneli -->
+                    <div class="lg:col-span-5 bg-cyber-panel border border-cyber-border rounded-2xl p-5 shadow-xl space-y-5">
+                        <h4 class="text-base font-bold text-white flex items-center">
+                            <i class="fa-solid fa-radar text-emerald-400 mr-2"></i>Güvenlik Geçidi (SEG) Karşılaştırması
+                        </h4>
+                        <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold text-slate-300">1. Geleneksel İmza / Kelime Filtresi</span>
+                                <span id="classic-filter-badge" class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">Bekleniyor</span>
+                            </div>
+                            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                                <div id="classic-filter-bar" class="h-full bg-slate-600 transition-all duration-700" style="width: 0%"></div>
+                            </div>
+                            <p id="classic-filter-desc" class="text-xs text-slate-400">Yazım hatası ve kara liste kelimesi taraması yapar.</p>
+                        </div>
+
+                        <div class="p-4 rounded-xl bg-slate-900 border border-sky-900/50 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold text-sky-300">2. Hibrit RoBERTa/DistilBERT + RAG Modeli</span>
+                                <span id="ai-filter-badge" class="text-xs font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-400">Bekleniyor</span>
+                            </div>
+                            <div class="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
+                                <div id="ai-filter-bar" class="h-full bg-sky-500 transition-all duration-700" style="width: 0%"></div>
+                            </div>
+                            <p id="ai-filter-desc" class="text-xs text-slate-400">Semantik derinlik, perplexity ve kurumsal RAG bağlamını denetler.</p>
+                        </div>
+
+                        <div id="attention-box" class="hidden p-4 rounded-xl bg-red-950/30 border border-red-500/30 space-y-2">
+                            <div class="text-xs font-bold text-red-400 uppercase tracking-wider">
+                                <i class="fa-solid fa-magnifying-glass-chart mr-1.5"></i>Attention Visualization & RAG Bulguları
+                            </div>
+                            <ul id="attention-list" class="text-xs text-slate-300 space-y-1.5 list-disc list-inside"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LAB MODÜL 2: BROWSER-IN-THE-BROWSER (BitB) -->
+            <div id="lab-module-2" class="lab-module hidden space-y-6">
+                <div class="bg-cyber-panel border border-cyber-border rounded-2xl p-6 shadow-xl">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-mono uppercase text-amber-400 font-bold">Deney 02 // İstemci Tarafı DOM İllüzyonu</span>
+                            <h3 class="text-xl font-bold text-white mt-1">Browser-in-the-Browser (BitB) Sınır ve Sürükleme Testi</h3>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                                Sahte Google SSO penceresinin <strong>başlık çubuğundan tutarak</strong> ana tarayıcı penceresinin dışına sürükleyin. Gerçek pop-up dışarı çıkabilirken BitB penceresi sayfa sınırında kesilir!
+                            </p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="resetBitbPosition()" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                                <i class="fa-solid fa-rotate-left mr-1.5"></i>Ortala
+                            </button>
+                            <button onclick="toggleDomInspector()" class="px-3.5 py-2 rounded-lg text-xs font-semibold bg-red-600 hover:bg-red-500 text-white shadow transition">
+                                <i class="fa-solid fa-code mr-1.5"></i>DOM Röntgeni
+                            </button>
+                        </div>
+                    </div>
+                    <div class="mt-4 p-3 rounded-xl bg-sky-950/40 border border-sky-500/30 flex flex-col sm:flex-row items-center justify-between gap-2">
+                        <span class="text-xs text-sky-200"><i class="fa-solid fa-hand-pointer mr-1.5 text-sky-400"></i>Sahte pencereyi kenarlara sürükleyerek fiziksel sınır testini gerçekleştirin.</span>
+                        <span id="bitb-status-badge" class="text-xs font-mono px-2.5 py-1 rounded bg-slate-900 text-amber-300 border border-amber-500/30">
+                            Durum: Sürükleme Testi Bekleniyor
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Tarayıcı Çerçevesi -->
+                <div class="bg-slate-900 border-2 border-slate-700 rounded-2xl overflow-hidden shadow-2xl">
+                    <div class="bg-slate-800 px-4 py-2.5 border-b border-slate-700 flex items-center space-x-3">
+                        <div class="flex space-x-1.5">
+                            <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                        </div>
+                        <div class="flex-grow bg-slate-950 border border-slate-700 rounded-md px-3 py-1.5 flex items-center justify-between text-xs font-mono">
+                            <div class="truncate">
+                                <i class="fa-solid fa-lock text-slate-400 mr-1.5"></i>
+                                <span class="text-red-400 font-bold">https://tubitak-gov.org</span><span class="text-slate-400">/2204-proje-onay</span>
+                            </div>
+                            <span class="text-[10px] px-2 py-0.5 rounded bg-red-500/20 text-red-300 hidden sm:inline">Gerçek Tarayıcı URL'si</span>
+                        </div>
+                    </div>
+
+                    <div id="bitb-viewport" class="relative w-full h-[480px] bg-slate-100 text-slate-800 overflow-hidden select-none">
+                        <div class="p-8 max-w-xl mx-auto text-center space-y-3 opacity-50 pointer-events-none">
+                            <div class="w-14 h-14 bg-red-600 text-white rounded-2xl mx-auto flex items-center justify-center text-2xl font-bold">T</div>
+                            <h4 class="text-xl font-bold text-slate-900">TÜBİTAK BİDEB Proje Portalı</h4>
+                            <p class="text-xs text-slate-600">Tekli Oturum Açma (SSO) doğrulaması bekleniyor...</p>
+                        </div>
+                        <div class="absolute inset-0 bg-black/40 pointer-events-none"></div>
+
+                        <!-- SAHTE BitB POP-UP PENCERESİ -->
+                        <div id="bitb-popup" style="top: 30px; left: calc(50% - 185px);" class="bitb-window absolute w-[370px] max-w-[92vw] bg-white rounded-lg overflow-hidden border border-slate-300 z-20">
+                            <div id="bitb-drag-handle" class="bg-slate-100 px-3 py-2 border-b border-slate-200 flex items-center justify-between cursor-move">
+                                <div class="flex items-center space-x-2">
+                                    <span class="w-4 h-4 rounded-sm bg-blue-600 text-white text-[10px] font-bold flex items-center justify-center">G</span>
+                                    <span class="text-xs font-medium text-slate-700 truncate">Oturum açın - Google Hesapları</span>
+                                </div>
+                                <div class="flex items-center space-x-2 text-slate-500 text-xs">
+                                    <i class="fa-solid fa-minus"></i>
+                                    <i class="fa-regular fa-square"></i>
+                                    <i class="fa-solid fa-xmark"></i>
+                                </div>
+                            </div>
+                            <div class="bg-slate-50 px-3 py-1.5 border-b border-slate-200 flex items-center space-x-2 text-xs">
+                                <i class="fa-solid fa-lock text-emerald-600"></i>
+                                <div class="flex-grow truncate font-mono text-[11px]">
+                                    <span class="text-emerald-700 font-semibold">https://accounts.google.com</span><span class="text-slate-400">/v3/signin/identifier</span>
+                                </div>
+                            </div>
+                            <div id="dom-xray-banner" class="hidden bg-red-600 text-white px-3 py-1 text-[11px] font-mono flex items-center justify-between">
+                                <span>&lt;div class="bitb-fake-iframe"&gt;</span>
+                                <span class="font-bold">SAHTE DOM PENCERESİ</span>
+                            </div>
+                            <div class="p-6 space-y-4">
+                                <div class="text-center">
+                                    <div class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-blue-50 text-blue-600 font-bold text-lg">G</div>
+                                    <h5 class="text-base font-bold text-slate-900 mt-1">Oturum açın</h5>
+                                    <p class="text-xs text-slate-500">Google Hesabınızı kullanın</p>
+                                </div>
+                                <div class="space-y-2.5">
+                                    <input type="text" value="ogrenci.arastirmaci@lise.k12.tr" readonly class="w-full px-3 py-2 text-xs border border-slate-300 rounded bg-slate-50 text-slate-800">
+                                    <input type="password" value="••••••••••••" readonly class="w-full px-3 py-2 text-xs border border-slate-300 rounded bg-slate-50 text-slate-800">
+                                </div>
+                                <div class="flex items-center justify-between pt-1">
+                                    <span class="text-[11px] text-blue-600 font-medium">Hesabınızı mı unuttunuz?</span>
+                                    <button onclick="switchLabModule(3)" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold rounded shadow transition">
+                                        İleri (AiTM Testi)
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- LAB MODÜL 3: AiTM PROXY vs FIDO2 -->
+            <div id="lab-module-3" class="lab-module hidden space-y-6">
+                <div class="bg-cyber-panel border border-cyber-border rounded-2xl p-6 shadow-xl">
+                    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs font-mono uppercase text-emerald-400 font-bold">Deney 03 // Ağ Trafiği & Kriptografik Savunma</span>
+                            <h3 class="text-xl font-bold text-white mt-1">AiTM Ters Proxy (ESTSAUTH Çalma) vs. FIDO2 Köken Bağlama</h3>
+                            <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                                SMS/TOTP 2FA kodları canlı proxy ile aşılabilirken, <strong>FIDO2/WebAuthn</strong> tarayıcının gerçek ağ kökenini (Origin) doğrulayarak saldırıyı engeller.
+                            </p>
+                        </div>
+                        <div class="bg-slate-900 p-1.5 rounded-xl border border-slate-700 flex items-center shrink-0">
+                            <button onclick="setAuthMode('otp')" id="mode-otp-btn" class="px-3.5 py-2 rounded-lg text-xs font-bold bg-red-600 text-white shadow transition">
+                                <i class="fa-solid fa-comment-sms mr-1.5"></i>SMS / TOTP (2FA)
+                            </button>
+                            <button onclick="setAuthMode('fido2')" id="mode-fido2-btn" class="px-3.5 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">
+                                <i class="fa-solid fa-fingerprint mr-1.5"></i>FIDO2 / Passkey
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <div class="lg:col-span-8 bg-cyber-panel border border-cyber-border rounded-2xl p-6 shadow-xl flex flex-col justify-between">
+                        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+                            <span id="sim-mode-title" class="text-sm font-bold text-red-400 flex items-center">
+                                <i class="fa-solid fa-skull-crossbones mr-2"></i>Senaryo 1: AiTM Proxy ile SMS/TOTP 2FA Aşılması
+                            </span>
+                            <button onclick="startAitmSimulation()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-lg transition flex items-center">
+                                <i class="fa-solid fa-play mr-1.5"></i>Akışı Başlat
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-center my-4">
+                            <div class="p-4 rounded-xl bg-slate-900 border-2 border-sky-500/40 text-center space-y-2">
+                                <div class="w-12 h-12 rounded-full bg-sky-500/20 text-sky-400 mx-auto flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-laptop-code"></i>
+                                </div>
+                                <div class="font-bold text-sm text-white">Kurban İstemci</div>
+                                <div class="text-[11px] font-mono text-slate-400">Origin: tubitak-gov.org</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-900 border-2 border-red-500/50 text-center space-y-2">
+                                <div class="w-12 h-12 rounded-full bg-red-500/20 text-red-400 mx-auto flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-user-secret"></i>
+                                </div>
+                                <div class="font-bold text-sm text-red-300">AiTM Ters Proxy</div>
+                                <div class="text-[11px] font-mono text-slate-400">Evilginx 3 / Tycoon 2FA</div>
+                            </div>
+                            <div class="p-4 rounded-xl bg-slate-900 border-2 border-emerald-500/40 text-center space-y-2">
+                                <div class="w-12 h-12 rounded-full bg-emerald-500/20 text-emerald-400 mx-auto flex items-center justify-center text-xl">
+                                    <i class="fa-solid fa-server"></i>
+                                </div>
+                                <div class="font-bold text-sm text-white">Gerçek Sunucu (IdP)</div>
+                                <div class="text-[11px] font-mono text-slate-400">accounts.google.com</div>
+                            </div>
+                        </div>
+
+                        <div id="aitm-result-box" class="mt-6 p-4 rounded-xl bg-slate-900 border border-slate-700 space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-mono uppercase text-slate-400">Kriptografik & Ağ Durumu</span>
+                                <span id="aitm-step-counter" class="text-xs font-mono text-sky-400">Hazır</span>
+                            </div>
+                            <p id="aitm-explanation" class="text-sm text-slate-200 leading-relaxed">
+                                Simülasyonu başlatmak için <strong>"Akışı Başlat"</strong> butonuna tıklayın.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-4 bg-slate-950 border border-slate-800 rounded-2xl overflow-hidden flex flex-col shadow-xl">
+                        <div class="bg-slate-900 px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
+                            <span class="text-xs font-mono text-emerald-400"><i class="fa-solid fa-terminal mr-1.5"></i>Ağ & WebAuthn Günlüğü</span>
+                            <button onclick="clearLogs()" class="text-[11px] text-slate-400 hover:text-white">Temizle</button>
+                        </div>
+                        <div id="network-logs" class="p-4 font-mono text-xs space-y-2.5 h-[340px] overflow-y-auto text-slate-300">
+                            <div class="text-slate-500">[SISTEM] Simülasyon laboratuvarı hazır...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- BÖLÜM 4: GÖRSEL GALERİ & İNTERAKTİF ZİHİN HARİTASI                 -->
+        <!-- ================================================================= -->
+        <section id="section-gallery" class="main-section hidden space-y-8">
+            <!-- Başlık -->
+            <div class="bg-cyber-panel border border-cyber-border rounded-2xl p-6 shadow-xl">
+                <span class="text-xs font-mono uppercase tracking-widest text-purple-400 font-bold">Görsel Mimari & Kavram Haritası</span>
+                <h2 class="text-xl sm:text-2xl font-bold text-white mt-1">Teknik İnfografikler ve İnteraktif BitB Zihin Haritası</h2>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                    Rapor ve sunumda yer alan teknik mimari şemalarını yüksek çözünürlüklü vektörel diyagramlar olarak inceleyin ve alt bölümdeki interaktif Zihin Haritası dallarını keşfedin.
+                </p>
+            </div>
+
+            <!-- 5 Teknik İnfografik Kartı (SVG Vektörel İllüstrasyonlar + Büyütme) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Kart 1: BitB İnfografiği -->
+                <div onclick="openVisualModal(1)" class="cursor-pointer group bg-cyber-panel border border-cyber-border hover:border-sky-500/60 rounded-2xl overflow-hidden shadow-xl transition flex flex-col">
+                    <div class="h-52 bg-slate-900 p-4 flex items-center justify-center relative overflow-hidden">
+                        <svg viewBox="0 0 320 180" class="w-full h-full">
+                            <rect x="10" y="10" width="300" height="160" rx="8" fill="#0F172A" stroke="#38BDF8" stroke-width="1.5"/>
+                            <rect x="10" y="10" width="300" height="22" rx="8" fill="#1E293B"/>
+                            <circle cx="24" cy="21" r="4" fill="#EF4444"/><circle cx="36" cy="21" r="4" fill="#F59E0B"/><circle cx="48" cy="21" r="4" fill="#10B981"/>
+                            <text x="65" y="24" fill="#F87171" font-size="9" font-family="monospace">https://malicious-site.com</text>
+                            <!-- Sahte BitB Penceresi -->
+                            <rect x="60" y="45" width="200" height="110" rx="6" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2"/>
+                            <rect x="60" y="45" width="200" height="18" rx="4" fill="#E2E8F0"/>
+                            <text x="72" y="57" fill="#059669" font-size="8" font-family="monospace">🔒 https://accounts.google.com</text>
+                            <circle cx="160" cy="85" r="12" fill="#3B82F6"/>
+                            <text x="156" y="89" fill="#FFF" font-size="11" font-weight="bold">G</text>
+                            <rect x="95" y="105" width="130" height="14" rx="3" fill="#F1F5F9" stroke="#CBD5E1"/>
+                            <rect x="125" y="128" width="70" height="16" rx="4" fill="#2563EB"/>
+                            <text x="142" y="139" fill="#FFF" font-size="8" font-weight="bold">Oturum Aç</text>
+                        </svg>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded bg-black/70 text-[10px] text-sky-400 font-mono group-hover:bg-sky-600 group-hover:text-white transition">
+                            <i class="fa-solid fa-expand mr-1"></i>İncele
+                        </span>
+                    </div>
+                    <div class="p-4 space-y-1.5">
+                        <span class="text-[10px] font-mono text-sky-400 uppercase">İnfografik 01 // DOM İllüzyonu</span>
+                        <h3 class="font-bold text-white text-sm">Browser-in-the-Browser (BitB) Anatomisi</h3>
+                        <p class="text-xs text-slate-400">Sahte URL çubuğu, kilit ikonu ve DOM içi iframe katmanlarının görsel analizi.</p>
+                    </div>
+                </div>
+
+                <!-- Kart 2: FIDO2 Kriptografik Köken Bağlama -->
+                <div onclick="openVisualModal(2)" class="cursor-pointer group bg-cyber-panel border border-cyber-border hover:border-emerald-500/60 rounded-2xl overflow-hidden shadow-xl transition flex flex-col">
+                    <div class="h-52 bg-slate-900 p-4 flex items-center justify-center relative overflow-hidden">
+                        <svg viewBox="0 0 320 180" class="w-full h-full">
+                            <circle cx="160" cy="90" r="55" fill="none" stroke="#10B981" stroke-width="2" stroke-dasharray="6 4"/>
+                            <circle cx="160" cy="90" r="35" fill="#064E3B" stroke="#34D399" stroke-width="2"/>
+                            <text x="140" y="94" fill="#6EE7B7" font-size="12" font-weight="bold" font-family="monospace">FIDO2</text>
+                            <!-- Doğru Yol -->
+                            <line x1="20" y1="90" x2="105" y2="90" stroke="#10B981" stroke-width="3" class="flow-line"/>
+                            <line x1="215" y1="90" x2="300" y2="90" stroke="#10B981" stroke-width="3" class="flow-line"/>
+                            <text x="22" y="78" fill="#34D399" font-size="8" font-family="monospace">Origin Eşleşti ✓</text>
+                            <!-- Sapkın Yol (Engellenen Proxy) -->
+                            <path d="M 190 115 L 235 150 L 290 150" fill="none" stroke="#EF4444" stroke-width="2.5" stroke-dasharray="4 3"/>
+                            <rect x="230" y="132" width="6" height="32" fill="#EF4444"/>
+                            <text x="180" y="168" fill="#F87171" font-size="8" font-family="monospace">Sapkın Yol / Origin Mismatch ✕</text>
+                        </svg>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded bg-black/70 text-[10px] text-emerald-400 font-mono group-hover:bg-emerald-600 group-hover:text-white transition">
+                            <i class="fa-solid fa-expand mr-1"></i>İncele
+                        </span>
+                    </div>
+                    <div class="p-4 space-y-1.5">
+                        <span class="text-[10px] font-mono text-emerald-400 uppercase">İnfografik 02 // Kriptografik Savunma</span>
+                        <h3 class="font-bold text-white text-sm">FIDO2 Kriptografik Köken Bağlama</h3>
+                        <p class="text-xs text-slate-400">Meşru alan adı anahtar doğrulaması ve sahte proxy sapkın yolunun reddedilmesi.</p>
+                    </div>
+                </div>
+
+                <!-- Kart 3: Zero Trust & Transformer/RAG Çekirdeği -->
+                <div onclick="openVisualModal(3)" class="cursor-pointer group bg-cyber-panel border border-cyber-border hover:border-purple-500/60 rounded-2xl overflow-hidden shadow-xl transition flex flex-col">
+                    <div class="h-52 bg-slate-900 p-4 flex items-center justify-center relative overflow-hidden">
+                        <svg viewBox="0 0 320 180" class="w-full h-full">
+                            <circle cx="160" cy="90" r="68" fill="none" stroke="#38BDF8" stroke-width="1.5"/>
+                            <circle cx="160" cy="90" r="48" fill="none" stroke="#A855F7" stroke-width="2"/>
+                            <polygon points="160,55 190,90 160,125 130,90" fill="#1E1B4B" stroke="#38BDF8" stroke-width="2"/>
+                            <text x="136" y="93" fill="#E0E7FF" font-size="9" font-weight="bold">RAG + AI</text>
+                            <text x="95" y="16" fill="#38BDF8" font-size="8" font-family="monospace">SIFIR GÜVEN KONTROL KATMANI</text>
+                            <text x="85" y="172" fill="#C084FC" font-size="8" font-family="monospace">TRANSFORMER SAVUNMA MOTORLARI</text>
+                        </svg>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded bg-black/70 text-[10px] text-purple-400 font-mono group-hover:bg-purple-600 group-hover:text-white transition">
+                            <i class="fa-solid fa-expand mr-1"></i>İncele
+                        </span>
+                    </div>
+                    <div class="p-4 space-y-1.5">
+                        <span class="text-[10px] font-mono text-purple-400 uppercase">İnfografik 03 // Katmanlı Mimari</span>
+                        <h3 class="font-bold text-white text-sm">Sıfır Güven & Transformer/RAG Motoru</h3>
+                        <p class="text-xs text-slate-400">Dağınık ham sinyallerin Zero Trust ve yapay zekâ çekirdeğinde filtrelenmesi.</p>
+                    </div>
+                </div>
+
+                <!-- Kart 4: AI Kişiselleştirilmiş Spear-Phishing Akışı -->
+                <div onclick="openVisualModal(4)" class="cursor-pointer group bg-cyber-panel border border-cyber-border hover:border-red-500/60 rounded-2xl overflow-hidden shadow-xl transition flex flex-col">
+                    <div class="h-52 bg-slate-900 p-4 flex items-center justify-center relative overflow-hidden">
+                        <svg viewBox="0 0 320 180" class="w-full h-full">
+                            <rect x="130" y="55" width="60" height="60" rx="12" fill="#0284C7" stroke="#7DD3FC" stroke-width="2"/>
+                            <text x="148" y="91" fill="#FFF" font-size="18" font-weight="bold">AI</text>
+                            <path d="M 20 40 Q 80 60 130 80" fill="none" stroke="#EF4444" stroke-width="2"/>
+                            <path d="M 20 130 Q 80 110 130 95" fill="none" stroke="#EF4444" stroke-width="2"/>
+                            <text x="15" y="32" fill="#F87171" font-size="8">GENERIC PHISHING ✕</text>
+                            <path d="M 190 80 Q 245 60 295 85" fill="none" stroke="#38BDF8" stroke-width="2.5" class="flow-line"/>
+                            <path d="M 190 95 Q 245 115 295 92" fill="none" stroke="#38BDF8" stroke-width="2.5" class="flow-line"/>
+                            <circle cx="298" cy="88" r="10" fill="none" stroke="#38BDF8" stroke-width="2"/>
+                            <text x="220" y="45" fill="#7DD3FC" font-size="8">Kişiselleştirilmiş Hedefleme</text>
+                        </svg>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded bg-black/70 text-[10px] text-red-400 font-mono group-hover:bg-red-600 group-hover:text-white transition">
+                            <i class="fa-solid fa-expand mr-1"></i>İncele
+                        </span>
+                    </div>
+                    <div class="p-4 space-y-1.5">
+                        <span class="text-[10px] font-mono text-red-400 uppercase">İnfografik 04 // Tehdit Dönüşümü</span>
+                        <h3 class="font-bold text-white text-sm">LLM Destekli Hedefli Mesajlaşma Akışı</h3>
+                        <p class="text-xs text-slate-400">Hatalı jenerik oltalama taktiklerinin yapay zekâ ile hassas veri odaklı saldırılara evrimi.</p>
+                    </div>
+                </div>
+
+                <!-- Kart 5: Uyarı Yorgunluğu ve Mobil Risk -->
+                <div onclick="openVisualModal(5)" class="cursor-pointer group bg-cyber-panel border border-cyber-border hover:border-amber-500/60 rounded-2xl overflow-hidden shadow-xl transition flex flex-col">
+                    <div class="h-52 bg-slate-900 p-4 flex items-center justify-center relative overflow-hidden">
+                        <svg viewBox="0 0 320 180" class="w-full h-full">
+                            <rect x="115" y="15" width="90" height="150" rx="14" fill="#1E293B" stroke="#64748B" stroke-width="2"/>
+                            <rect x="125" y="45" width="70" height="80" rx="8" fill="#F8FAFC"/>
+                            <rect x="135" y="30" width="50" height="12" rx="6" fill="#F59E0B"/>
+                            <text x="148" y="38" fill="#000" font-size="7" font-weight="bold">VERIFY</text>
+                            <text x="132" y="75" fill="#0F172A" font-size="7" font-weight="bold">Şüpheli Hareket!</text>
+                            <text x="132" y="88" fill="#475569" font-size="6">Hesabınızı doğrulayın.</text>
+                            <rect x="15" y="35" width="85" height="18" rx="4" fill="#334155"/>
+                            <text x="22" y="47" fill="#CBD5E1" font-size="7">🔔 GÜVENLİK UYARISI</text>
+                            <rect x="220" y="110" width="85" height="18" rx="4" fill="#334155"/>
+                            <text x="227" y="122" fill="#CBD5E1" font-size="7">⚠️ HESAP BLOKE EDİLDİ</text>
+                        </svg>
+                        <span class="absolute bottom-2 right-2 px-2 py-1 rounded bg-black/70 text-[10px] text-amber-400 font-mono group-hover:bg-amber-600 group-hover:text-white transition">
+                            <i class="fa-solid fa-expand mr-1"></i>İncele
+                        </span>
+                    </div>
+                    <div class="p-4 space-y-1.5">
+                        <span class="text-[10px] font-mono text-amber-400 uppercase">İnfografik 05 // İnsan Faktörü</span>
+                        <h3 class="font-bold text-white text-sm">Uyarı Yorgunluğu ve Mobil Tarayıcı Riski</h3>
+                        <p class="text-xs text-slate-400">Sürekli bildirim bombardımanı ve gizlenen mobil adres çubuklarının yarattığı körlük.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- İNTERAKTİF ZİHİN HARİTASI (NotebookLM Mind Map Yapısı) -->
+            <div class="bg-cyber-panel border border-cyber-border rounded-2xl p-6 shadow-xl space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+                    <div>
+                        <span class="text-xs font-mono uppercase text-emerald-400 font-bold">İnteraktif Kavram Ağacı</span>
+                        <h3 class="text-lg sm:text-xl font-bold text-white">Tarayıcı İçi Tarayıcı (BitB) Saldırıları Zihin Haritası</h3>
+                    </div>
+                    <div class="flex space-x-2">
+                        <button onclick="toggleAllMindmap(true)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700">Tümünü Aç</button>
+                        <button onclick="toggleAllMindmap(false)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 border border-slate-700">Daralt</button>
+                    </div>
+                </div>
+
+                <!-- Zihin Haritası Ağaç Yapısı -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                    <!-- Kök Düğüm -->
+                    <div class="lg:col-span-3 flex justify-center">
+                        <div class="px-5 py-4 rounded-2xl bg-indigo-950 border-2 border-indigo-400 text-indigo-100 font-bold text-sm text-center shadow-lg shadow-indigo-950/60">
+                            Tarayıcı İçi Tarayıcı (BitB) Saldırıları
+                        </div>
+                    </div>
+
+                    <!-- 4 Ana Dal -->
+                    <div class="lg:col-span-9 space-y-3" id="mindmap-container">
+                        <!-- JS ile 4 ana dal ve alt yapraklar oluşturulacak -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- ALT BİLGİ (FOOTER)                                                    -->
+    <!-- ===================================================================== -->
+    <footer class="bg-cyber-panel border-t border-cyber-border py-5 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-2">
+            <div>
+                <span class="font-bold text-slate-200">TÜBİTAK Araştırma ve Değerlendirme Projesi</span> — Yapay Zekâ Çağında Gelişmiş Oltalama Tehditleri ve Savunma Stratejileri
+            </div>
+            <div class="font-mono text-[11px] text-slate-500">
+                Rapor • 13 Slaytlık Sunum • Canlı Simülasyon • İnfografik Laboratuvarı
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- MODALLAR (PROJE ÖZETİ & GÖRSEL DETAY İNCELEME)                        -->
+    <!-- ===================================================================== -->
+    <div id="overview-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-cyber-panel border border-slate-700 rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="text-lg font-bold text-white"><i class="fa-solid fa-shield-halved text-red-500 mr-2"></i>Platform Rehberi</h3>
+                <button onclick="closeModal('overview-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="text-xs sm:text-sm text-slate-300 space-y-2.5 leading-relaxed">
+                <p>Bu web platformu, TÜBİTAK araştırma projesinin tüm bileşenlerini tek bir interaktif çatı altında birleştirir:</p>
+                <ul class="list-disc list-inside space-y-1 text-slate-300">
+                    <li><strong>1. Araştırma Raporu:</strong> 6 bölümlük akademik metin, APWG/PEEK verileri ve karşılaştırma tabloları.</li>
+                    <li><strong>2. İnteraktif Sunum:</strong> 13 slaytlık <em>BitB Oltalama Tehdit Analizi</em> sunumunun tam ekran slayt oynatıcısı.</li>
+                    <li><strong>3. Canlı Simülasyon:</strong> LLM analiz motoru, sürüklenebilir BitB penceresi ve AiTM/FIDO2 paket akışı.</li>
+                    <li><strong>4. Görsel Galeri & Zihin Haritası:</strong> Vektörel mimari şemaları ve açılır/kapanır kavram ağacı.</li>
+                </ul>
+            </div>
+            <div class="pt-2 flex justify-end">
+                <button onclick="closeModal('overview-modal')" class="px-5 py-2 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-bold transition">Anladım</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="visual-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-cyber-panel border border-slate-700 rounded-2xl max-w-3xl w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 id="visual-modal-title" class="text-lg font-bold text-white">Teknik İnfografik Detayı</h3>
+                <button onclick="closeModal('visual-modal')" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div id="visual-modal-content" class="text-sm text-slate-300 space-y-4"></div>
+            <div class="pt-2 flex justify-end">
+                <button onclick="closeModal('visual-modal')" class="px-5 py-2 rounded-lg bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold transition">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT UYGULAMA MANTIĞI                                          -->
+    <!-- ===================================================================== -->
+    <script>
+        /* -------------------------------------------------------------------
+           1. ANA SEKME YÖNETİMİ
+        ------------------------------------------------------------------- */
+        function switchMainSection(sectionName) {
+            document.querySelectorAll('.main-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`section-${sectionName}`).classList.remove('hidden');
+
+            document.querySelectorAll('.main-nav-btn').forEach(btn => {
+                btn.className = 'main-nav-btn flex items-center space-x-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap text-slate-400 hover:text-white hover:bg-slate-800/80';
+            });
+            const activeBtn = document.getElementById(`nav-${sectionName}`);
+            activeBtn.className = 'main-nav-btn flex items-center space-x-2 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition whitespace-nowrap bg-red-600 text-white shadow-lg shadow-red-950/50';
+        }
+
+        function openProjectOverviewModal() {
+            document.getElementById('overview-modal').classList.remove('hidden');
+        }
+        function closeModal(id) {
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        /* -------------------------------------------------------------------
+           2. RAPOR ARAMA FİLTRESİ
+        ------------------------------------------------------------------- */
+        function filterReportSections() {
+            const query = document.getElementById('report-search').value.toLowerCase();
+            document.querySelectorAll('.report-card').forEach(card => {
+                const text = card.innerText.toLowerCase();
+                card.style.display = text.includes(query) ? 'block' : 'none';
+            });
+        }
+
+        /* -------------------------------------------------------------------
+           3. 13 SLAYTLIK İNTERAKTİF SUNUM VERİLERİ VE OYNATICISI
+        ------------------------------------------------------------------- */
+        const slidesData = [
+            {
+                num: 1,
+                title: "Tehdit İstihbaratı ve Analiz Raporu",
+                subtitle: "Tarayıcı İçindeki Tarayıcı (BitB): Kusursuz İllüzyon — SSO Güveninin İstismarı",
+                html: `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center my-auto">
+                        <div class="bg-slate-900 text-white p-5 rounded-xl border-2 border-slate-700 shadow-lg space-y-3">
+                            <div class="text-xs font-mono text-sky-400 uppercase">LAYER 1: Browser UI (Görsel İllüzyon)</div>
+                            <div class="flex items-center space-x-2 border-b border-slate-700 pb-2">
+                                <span class="w-5 h-5 rounded-full bg-blue-500 text-white text-xs font-bold flex items-center justify-center">G</span>
+                                <span class="text-sm font-semibold">Giriş yap — Google Hesabınızı kullanın</span>
+                            </div>
+                            <div class="p-2.5 bg-slate-800 rounded border border-slate-600 text-xs text-slate-400">E-posta veya telefon</div>
+                            <div class="flex justify-end"><span class="px-4 py-1.5 bg-blue-600 rounded text-xs font-bold">Sonraki</span></div>
+                        </div>
+                        <div class="bg-white p-5 rounded-xl border-2 border-blue-800/40 shadow-lg space-y-2.5 font-mono text-xs">
+                            <div class="text-blue-800 font-bold uppercase">LAYER 2: Phishing Iframe (Malicious DOM)</div>
+                            <div class="p-2 bg-blue-50 border border-blue-200 rounded text-blue-900">&lt;div class="fake-header"&gt; title=Giriş yap (spoofed)</div>
+                            <div class="p-2 bg-amber-50 border border-amber-300 rounded text-amber-900">&lt;iframe src="malicious.com/login-frame"&gt;</div>
+                            <div class="p-2 bg-red-50 border border-red-300 rounded text-red-900">button onclick="captureCredentials()" &rarr; attacker-c2</div>
+                            <div class="text-[11px] text-slate-600 pt-1">script=browser-in-browser-exploit.js (window.open override)</div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                num: 2,
+                title: "Güvenlik Bildirimlerinin İflası",
+                subtitle: "Geleneksel URL ve SSL Kontrollerinin Devre Dışı Kalması",
+                html: `
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-auto">
+                        <div class="p-5 bg-white rounded-xl border-l-4 border-amber-500 shadow space-y-2">
+                            <div class="text-xs font-mono font-bold text-amber-600">TEHDİT</div>
+                            <h4 class="font-bold text-slate-900 text-base">Güvenli Görünen Tuzak</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Geleneksel oltalama uyarılarını (URL kontrolü, SSL sertifikası) tamamen atlayan, meşru görünen pencereler. Her gün on binlerce yeni token hırsızlığı girişimi gerçekleşmektedir.</p>
+                        </div>
+                        <div class="p-5 bg-white rounded-xl border-l-4 border-blue-600 shadow space-y-2">
+                            <div class="text-xs font-mono font-bold text-blue-600">YÖNTEM</div>
+                            <h4 class="font-bold text-slate-900 text-base">HTML/CSS İllüzyonu</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Tamamen sahte, ancak %100 gerçekçi görünen SSO (Google, Apple, Microsoft, Steam) açılır pencerelerinin doğrudan tarayıcı içinde çizilerek sunulması.</p>
+                        </div>
+                        <div class="p-5 bg-white rounded-xl border-l-4 border-red-600 shadow space-y-2">
+                            <div class="text-xs font-mono font-bold text-red-600">SONUÇ: %84 MFA BYPASS</div>
+                            <h4 class="font-bold text-slate-900 text-base">MFA'in Çöküşü</h4>
+                            <p class="text-xs text-slate-600 leading-relaxed">Kurbanların <strong>%84'ünde</strong> aktif Çok Faktörlü Kimlik Doğrulama (MFA) bulunmasına rağmen, ele geçirilen oturum çerezleri (Session Cookies) ile kalıcı erişim sağlanması.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                num: 3,
+                title: "Sorunun Temeli: SSO Paradoksu",
+                subtitle: "Tek Oturum Açma (Single Sign-On) ve Tek Nokta Hatası (Single Point of Failure)",
+                html: `
+                    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center my-auto">
+                        <div class="md:col-span-5 space-y-3">
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                <strong>Tek Oturum Açma (SSO)</strong>, modern web'in en büyük kolaylığıdır; ancak aynı zamanda en kritik <strong>Tek Nokta Hatası (Single Point of Failure)</strong> riskidir.
+                            </p>
+                            <p class="text-sm text-slate-700 leading-relaxed">
+                                Saldırganlar artık yüzlerce farklı şifreyi kırmakla uğraşmıyor. Hedefleri sadece o <strong>Tek Anahtarı</strong> ele geçirmek ve tüm kurumsal bulut ekosistemine sessizce sızmak.
+                            </p>
+                            <div class="p-3.5 bg-red-50 border border-red-300 rounded-lg text-xs text-red-900 font-semibold">
+                                HEDEF: TEK ANAHTAR &rarr; E-posta, Bulut Depolama, Sohbet, Video Konferans ve Proje Yönetimi sistemlerine tam erişim.
+                            </div>
+                        </div>
+                        <div class="md:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-3">
+                            <div class="p-4 bg-white rounded-xl border border-slate-300 text-center shadow-sm"><i class="fa-solid fa-cloud text-blue-600 text-xl mb-1"></i><div class="text-xs font-bold">Bulut Depolama</div></div>
+                            <div class="p-4 bg-white rounded-xl border border-slate-300 text-center shadow-sm"><i class="fa-solid fa-comments text-amber-500 text-xl mb-1"></i><div class="text-xs font-bold">Kurumsal Sohbet</div></div>
+                            <div class="p-4 bg-white rounded-xl border border-slate-300 text-center shadow-sm"><i class="fa-solid fa-envelope text-emerald-600 text-xl mb-1"></i><div class="text-xs font-bold">E-posta</div></div>
+                            <div class="p-4 bg-red-600 text-white rounded-xl text-center shadow-md col-span-2 sm:col-span-1"><i class="fa-solid fa-key text-xl mb-1"></i><div class="text-xs font-extrabold">SSO TEK ANAHTAR</div></div>
+                            <div class="p-4 bg-white rounded-xl border border-slate-300 text-center shadow-sm"><i class="fa-solid fa-video text-purple-600 text-xl mb-1"></i><div class="text-xs font-bold">Video Konferans</div></div>
+                            <div class="p-4 bg-white rounded-xl border border-slate-300 text-center shadow-sm"><i class="fa-solid fa-list-check text-slate-700 text-xl mb-1"></i><div class="text-xs font-bold">Proje Yönetimi</div></div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                num: 4,
+                title: "Tehdit Evrimi: Oltalama Vektörlerinin Karşılaştırması",
+                subtitle: "Geleneksel Phishing'den Browser-in-the-Browser (BitB) Mimarisine Geçiş",
+                html: `
+                    <div class="overflow-x-auto bg-white rounded-xl border border-slate-300 shadow my-auto">
+                        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-800 text-white">
+                                    <th class="p-3.5">Saldırı Türü</th>
+                                    <th class="p-3.5">Tespit Edilebilirlik</th>
+                                    <th class="p-3.5">Kötü Amaçlı Yazılım İhtiyacı</th>
+                                    <th class="p-3.5">URL Durumu</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-200">
+                                <tr><td class="p-3.5 font-semibold">Geleneksel Phishing</td><td class="p-3.5">Kolay</td><td class="p-3.5">Yok</td><td class="p-3.5">Farklı / Şüpheli</td></tr>
+                                <tr><td class="p-3.5 font-semibold">Man-in-the-Browser (MitB)</td><td class="p-3.5">Zor</td><td class="p-3.5">Var (Truva Atı Bulaşmalı)</td><td class="p-3.5">Gerçek URL</td></tr>
+                                <tr><td class="p-3.5 font-semibold">Browser-in-the-Middle (BitM)</td><td class="p-3.5">Zor (Şeffaf Proxy)</td><td class="p-3.5">Yok</td><td class="p-3.5">Proxy URL'si</td></tr>
+                                <tr class="bg-blue-50 border-l-4 border-red-600">
+                                    <td class="p-3.5 font-extrabold text-blue-900">Browser-in-the-Browser (BitB)</td>
+                                    <td class="p-3.5 font-bold text-red-700">Zor (İnsan Farkındalığı Gerektirir)</td>
+                                    <td class="p-3.5 font-bold">Yok (Sadece HTML/JS)</td>
+                                    <td class="p-3.5 font-bold text-emerald-700">Görsel Olarak %100 Gerçek</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                `
+            },
+            {
+                num: 5,
+                title: "İllüzyonun Anatomisi: Sahte Bir Pencere Nasıl İnşa Edilir?",
+                subtitle: "4 Katmanlı DOM ve İstemci Arayüzü Mimarisi",
+                html: `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-center my-auto">
+                        <div class="space-y-2.5">
+                            <div class="p-3.5 bg-white rounded-xl border-2 border-red-500 shadow">
+                                <div class="text-xs font-mono font-bold text-red-600">KATMAN 4 (EN ÜST)</div>
+                                <div class="font-bold text-sm">Gerçekçi Giriş Formu (Veri Çalan Arayüz)</div>
+                            </div>
+                            <div class="p-3.5 bg-white rounded-xl border-2 border-blue-500 shadow">
+                                <div class="text-xs font-mono font-bold text-blue-600">KATMAN 3</div>
+                                <div class="font-bold text-sm">İşletim Sistemi Çerçevesi (Sahte butonlar ve statik URL)</div>
+                            </div>
+                            <div class="p-3.5 bg-white rounded-xl border-2 border-sky-400 shadow">
+                                <div class="text-xs font-mono font-bold text-sky-600">KATMAN 2</div>
+                                <div class="font-bold text-sm">&lt;iframe&gt; Etiketi (Ana site içinde açılan dijital kutu)</div>
+                            </div>
+                            <div class="p-3.5 bg-slate-800 text-white rounded-xl shadow">
+                                <div class="text-xs font-mono font-bold text-slate-400">KATMAN 1 (TABAN)</div>
+                                <div class="font-bold text-sm">Saldırganın Kontrolündeki Oltalama Sitesi (Taşıyıcı Zemin)</div>
+                            </div>
+                        </div>
+                        <div class="p-5 bg-amber-50 border border-amber-300 rounded-xl space-y-2">
+                            <h4 class="font-bold text-amber-900 text-base"><i class="fa-solid fa-eye-slash mr-1.5"></i>Kritik Gerçek:</h4>
+                            <p class="text-xs sm:text-sm text-amber-950 leading-relaxed">
+                                Adres çubuğu aslında bir giriş alanı değil, HTML/CSS ile biçimlendirilmiş <strong>statik bir metin kutusudur</strong>. Üzerindeki yeşil/gri kilit ikonu ise tıklanamayan basit bir resim (.png/.svg) dosyasıdır.
+                            </p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                num: 6,
+                title: "Kusursuz Tuzak: Adım Adım Saldırı Zinciri",
+                subtitle: "LLM Yemlemesinden Arka Plan Oturum Ele Geçirmeye 5 Aşama",
+                html: `
+                    <div class="grid grid-cols-1 sm:grid-cols-5 gap-3 my-auto">
+                        <div class="p-4 bg-white rounded-xl border border-slate-300 shadow space-y-1.5">
+                            <span class="text-xs font-mono font-bold text-blue-600">ADIM 01</span>
+                            <h4 class="font-bold text-sm">Yemleme</h4>
+                            <p class="text-xs text-slate-600">Kurban, LLM ile kişiselleştirilmiş, dilbilgisi kusursuz bir e-posta ile sahte siteye çekilir.</p>
+                        </div>
+                        <div class="p-4 bg-white rounded-xl border border-slate-300 shadow space-y-1.5">
+                            <span class="text-xs font-mono font-bold text-blue-600">ADIM 02</span>
+                            <h4 class="font-bold text-sm">Giriş Talebi</h4>
+                            <p class="text-xs text-slate-600">Kullanıcı siteye girer, meşru görünen "Google ile Giriş Yap" butonuna tıklar.</p>
+                        </div>
+                        <div class="p-4 bg-white rounded-xl border border-slate-300 shadow space-y-1.5">
+                            <span class="text-xs font-mono font-bold text-blue-600">ADIM 03</span>
+                            <h4 class="font-bold text-sm">İllüzyon</h4>
+                            <p class="text-xs text-slate-600">Ekran karartılır, tarayıcı içinde BitB HTML açılır penceresi belirir. URL kusursuz görünür.</p>
+                        </div>
+                        <div class="p-4 bg-white rounded-xl border border-slate-300 shadow space-y-1.5">
+                            <span class="text-xs font-mono font-bold text-amber-600">ADIM 04</span>
+                            <h4 class="font-bold text-sm">Veri Hırsızlığı</h4>
+                            <p class="text-xs text-slate-600">Kullanıcı görsel doğruluğa güvenerek şifresini (ve gerekirse MFA kodunu) girer.</p>
+                        </div>
+                        <div class="p-4 bg-red-50 rounded-xl border-2 border-red-500 shadow space-y-1.5">
+                            <span class="text-xs font-mono font-bold text-red-600">ADIM 05</span>
+                            <h4 class="font-bold text-sm text-red-900">Arka Plan</h4>
+                            <p class="text-xs text-red-950">Kimlik bilgileri saldırganın sunucusuna düşer, kullanıcı gerçek hedefe yönlendirilir.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                num: 7,
+                title: "Neden Mevcut Savunmalar ve Eğitimler İşe Yaramıyor?",
+                subtitle: "Klasik Güvenlik Öğütleri vs. BitB Gerçekliği",
+                html: `
+                    <div class="space-y-3 my-auto">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-white rounded-xl border border-slate-300 shadow-sm">
+                            <div class="text-xs sm:text-sm"><span class="font-bold text-slate-500">Klasik Öğüt 1:</span> "URL'yi kontrol edin, harf hatası var mı?"</div>
+                            <div class="text-xs sm:text-sm text-red-700 font-semibold"><span class="font-bold">BitB Gerçekliği:</span> URL tamamen doğru görünür; çünkü gerçek adres çubuğu değil statik HTML metnidir.</div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-white rounded-xl border border-slate-300 shadow-sm">
+                            <div class="text-xs sm:text-sm"><span class="font-bold text-slate-500">Klasik Öğüt 2:</span> "Yeşil kilit ikonunu görün."</div>
+                            <div class="text-xs sm:text-sm text-red-700 font-semibold"><span class="font-bold">BitB Gerçekliği:</span> Kilit ikonu oradadır ama tıklanamaz; geçerli bir SSL sertifikası değil resim dosyasıdır.</div>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-white rounded-xl border border-slate-300 shadow-sm">
+                            <div class="text-xs sm:text-sm"><span class="font-bold text-slate-500">Klasik Öğüt 3:</span> "Güncel antivirüs kullanın."</div>
+                            <div class="text-xs sm:text-sm text-red-700 font-semibold"><span class="font-bold">BitB Gerçekliği:</span> Cihaza dosya indirilmez, zero-day kullanılmaz; her şey yasal HTML/CSS/JS ile çizilir.</div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                num: 8,
+                title: "Teşhis: İllüzyonu Fiziksel Olarak Bozmak",
+                subtitle: "BitB Pencerelerini Tespit Etmek İçin 4 Pratik Deney",
+                html: `
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 my-auto">
+                        <div class="p-4 bg-white rounded-xl border-2 border-red-500 shadow">
+                            <div class="text-xs font-mono font-bold text-red-600">TEST 1 [EN KRİTİK TEST]</div>
+                            <h4 class="font-bold text-sm mt-0.5">Sınır Testi (Sürükleme)</h4>
+                            <p class="text-xs text-slate-600 mt-1">Açılır pencereyi ana tarayıcının dışına sürüklemeye çalışın. Gerçek pencere dışarı çıkar, BitB penceresi ana tarayıcı sınırlarına hapsolmuştur.</p>
+                        </div>
+                        <div class="p-4 bg-white rounded-xl border border-slate-300 shadow">
+                            <div class="text-xs font-mono font-bold text-blue-600">TEST 2</div>
+                            <h4 class="font-bold text-sm mt-0.5">Etkileşim Testi</h4>
+                            <p class="text-xs text-slate-600 mt-1">Adres çubuğundaki kilit ikonunu sağ tıklayın veya sürüklemeyi deneyin. Seçilemiyorsa veya "Resmi farklı kaydet" menüsü çıkıyorsa sahtedir.</p>
+                        </div>
+                        <div class="p-4 bg-white rounded-xl border border-slate-300 shadow">
+                            <div class="text-xs font-mono font-bold text-blue-600">TEST 3</div>
+                            <h4 class="font-bold text-sm mt-0.5">Tema Uyum Testi</h4>
+                            <p class="text-xs text-slate-600 mt-1">Tarayıcınız Karanlık Modda (Dark Mode) ise, ancak açılan pencere aydınlık moddaysa yapısal bir tasarım uyumsuzluğu vardır.</p>
+                        </div>
+                        <div class="p-4 bg-white rounded-xl border border-slate-300 shadow">
+                            <div class="text-xs font-mono font-bold text-blue-600">TEST 4</div>
+                            <h4 class="font-bold text-sm mt-0.5">Boyut Testi (Maximize)</h4>
+                            <p class="text-xs text-slate-600 mt-1">Pencereyi tam ekran yapma tuşuna basın. BitB pencereleri genellikle sabit boyutlu çizilir ve bu komuta tepki vermez.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                num: 9,
+                title: "İleri Seviye Tehdit: AiTM ve MFA'in Atlatılması (Token Theft)",
+                subtitle: "Microsoft 365 Kurumsal İhlallerinin %31'i Bu Yöntemle Gerçekleşmektedir",
+                html: `
+                    <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 my-auto">
+                        <div class="p-4 bg-white rounded-xl border border-slate-300 shadow">
+                            <div class="text-xs font-bold text-blue-700">1. MFA Girişi</div>
+                            <p class="text-xs text-slate-600 mt-1">Kurban sahte ekrana şifresini ve cebine gelen MFA (SMS/Push) kodunu girer.</p>
+                        </div>
+                        <div class="p-4 bg-red-50 rounded-xl border border-red-400 shadow">
+                            <div class="text-xs font-bold text-red-700">2. Şeffaf Proxy Aktarımı</div>
+                            <p class="text-xs text-red-900 mt-1">AiTM Proxy, bu tek kullanımlık kodu milisaniyeler içinde gerçek sunucuya (Entra ID / Okta) iletir.</p>
+                        </div>
+                        <div class="p-4 bg-white rounded-xl border border-slate-300 shadow">
+                            <div class="text-xs font-bold text-emerald-700">3. Oturum Çerezi Üretimi</div>
+                            <p class="text-xs text-slate-600 mt-1">Gerçek sunucu girişi onaylayarak geçerli bir <strong>Oturum Çerezi (Session Cookie)</strong> üretir.</p>
+                        </div>
+                        <div class="p-4 bg-slate-900 text-white rounded-xl shadow">
+                            <div class="text-xs font-bold text-amber-400">4. Sonuç: Kalıcı Erişim</div>
+                            <p class="text-xs text-slate-300 mt-1">Saldırgan şifreyi değil doğrudan çerezi çalarak MFA'yı devre dışı bırakır ve buluta sızar.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                num: 10,
+                title: "Kurumsal Savunma Matrisi: İnsan ve Teknoloji",
+                subtitle: "Davranışsal Savunma ile Kriptografik Donanım Güvenliğinin Birleşimi",
+                html: `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-auto">
+                        <div class="p-5 bg-white rounded-xl border-t-4 border-blue-600 shadow space-y-2.5">
+                            <h4 class="font-bold text-blue-900 text-base">İnsan Katmanı (Davranışsal Savunma)</h4>
+                            <ul class="text-xs sm:text-sm text-slate-700 space-y-2 list-disc list-inside">
+                                <li>Çalışanlara ve öğrencilere yalnızca "URL okumayı" değil, <strong>"Pencere Sınır Testini (Sürükleme)"</strong> öğretin.</li>
+                                <li>Sürekli, çok kanallı ve yapay zekâ destekli (LLM-üretimli) oltalama simülasyonları ile kas hafızası oluşturun.</li>
+                            </ul>
+                        </div>
+                        <div class="p-5 bg-white rounded-xl border-t-4 border-emerald-600 shadow space-y-2.5">
+                            <h4 class="font-bold text-emerald-900 text-base">Teknoloji Katmanı (Kriptografik Savunma)</h4>
+                            <ul class="text-xs sm:text-sm text-slate-700 space-y-2 list-disc list-inside">
+                                <li>SMS veya OTP (Tek kullanımlık şifre) tabanlı MFA'i terk edin.</li>
+                                <li>Donanım tabanlı, oltalamaya dirençli <strong>FIDO2 Passkey / YubiKey</strong> standartlarına geçin.</li>
+                                <li>Sahte bir proxy penceresi cihazın donanımsal <strong>TPM</strong> çipiyle kriptografik iletişim kuramaz.</li>
+                            </ul>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                num: 11,
+                title: "Gelecek Projeksiyonu: Sıfır Güven (Zero Trust) ve Token Koruması",
+                subtitle: "Çalınan Oturum Çerezlerini Yetkisiz Cihazlarda İşlevsiz Kılmak",
+                html: `
+                    <div class="p-6 bg-white rounded-xl border border-slate-300 shadow space-y-4 my-auto">
+                        <div class="p-3 bg-amber-50 border border-amber-300 rounded-lg text-xs sm:text-sm text-amber-950">
+                            <strong>Durum Tespiti:</strong> Şu an için BitB pencerelerini %100 doğrulukla otomatik engelleyen tek bir tarayıcı eklentisi veya e-posta filtresi bulunmamaktadır.
+                        </div>
+                        <div class="space-y-2 text-xs sm:text-sm text-slate-700">
+                            <h4 class="font-bold text-slate-900 text-base">Kalıcı Çözüm: Token Koruması (Token Protection)</h4>
+                            <p>• Kurumsal mimarinizde <strong>Şarta Bağlı Erişim (Conditional Access)</strong> politikalarını zorunlu kılın.</p>
+                            <p>• Oturum çerezlerini kriptografik olarak yalnızca kurumsal, yönetilen cihazlara (<strong>Intune-managed</strong>) bağlayın.</p>
+                            <p class="text-emerald-700 font-bold pt-1">Sonuç: Saldırgan proxy üzerinden oturum çerezini çalsa bile, yetkisiz donanımda bu çerezi kullanamaz.</p>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                num: 12,
+                title: "Aksiyon Planı: Sonraki Adımlar",
+                subtitle: "Kurumsal Uygulama Yol Haritası ve Olgunluk Hedefleri",
+                html: `
+                    <div class="space-y-4 my-auto">
+                        <div class="p-4 bg-white rounded-xl border border-slate-300 shadow space-y-2">
+                            <div class="flex justify-between text-xs font-bold"><span>1. Farkındalık Eğitimlerini Güncelleyin (BitB & Sürükleme Testi)</span><span class="text-blue-600">%90 Hedef</span></div>
+                            <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden"><div class="bg-blue-600 h-full" style="width: 90%"></div></div>
+                        </div>
+                        <div class="p-4 bg-white rounded-xl border border-slate-300 shadow space-y-2">
+                            <div class="flex justify-between text-xs font-bold"><span>2. FIDO2 / Passkey Geçişini Hızlandırın</span><span class="text-amber-600">%60 Faz-1</span></div>
+                            <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden"><div class="bg-amber-500 h-full" style="width: 60%"></div></div>
+                        </div>
+                        <div class="p-4 bg-white rounded-xl border border-slate-300 shadow space-y-2">
+                            <div class="flex justify-between text-xs font-bold"><span>3. SSO Güvenlik Duruşunu ve Cihaz Uyumluluğunu Denetleyin</span><span class="text-red-600">%20 Başlatıldı</span></div>
+                            <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden"><div class="bg-red-600 h-full" style="width: 20%"></div></div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                num: 13,
+                title: "Referanslar ve Kaynakça",
+                subtitle: "Akademik Literatür ve Tehdit İstihbaratı Kaynakları",
+                html: `
+                    <div class="space-y-4 my-auto">
+                        <ul class="p-5 bg-white rounded-xl border border-slate-300 shadow text-xs sm:text-sm text-slate-700 space-y-2 font-mono">
+                            <li>• Alissa, K., vd. (2024). Browser-in-the-Browser (BitB) Attack: Case Study. Journal of Engineering Research and Sciences (JENRS).</li>
+                            <li>• Revel8 Threat Intelligence. (2026). AiTM Proxy-Phishing: How Token Theft Defeats MFA.</li>
+                            <li>• Jscrambler. (2022). Browser-in-the-Browser: A New Wave of Picture-in-Picture Phishing Attacks.</li>
+                            <li>• Nnaji, S. O., vd. (2026). Detection of AI-Generated Phishing Attacks Using Transformer Models.</li>
+                        </ul>
+                        <div class="p-4 bg-slate-900 text-white rounded-xl text-center font-semibold text-xs sm:text-sm border-l-4 border-sky-400">
+                            "Mükemmel illüzyonlar, yalnızca nasıl bakacağınızı bilmediğinizde işe yarar. Kalkanlarınızı donanımla, ekiplerinizi bilgiyle güçlendirin."
+                        </div>
+                    </div>
+                `
+            }
+        ];
+
+        let currentSlideIndex = 0;
+
+        function renderSlide(index) {
+            currentSlideIndex = index;
+            const slide = slidesData[index];
+            document.getElementById('slide-header-title').innerText = `Slayt ${slide.num} / 13: ${slide.title}`;
+            document.getElementById('slide-counter-badge').innerText = `${String(slide.num).padStart(2, '0')} / 13`;
+
+            document.getElementById('slide-canvas').innerHTML = `
+                <div class="border-b-2 border-slate-300 pb-3">
+                    <div class="text-xs font-mono uppercase tracking-wider text-red-600 font-bold">SLAYT ${String(slide.num).padStart(2, '0')}</div>
+                    <h3 class="text-xl sm:text-2xl lg:text-3xl font-black text-slate-900 tracking-tight">${slide.title}</h3>
+                    <p class="text-xs sm:text-sm text-slate-600 font-medium mt-0.5">${slide.subtitle}</p>
+                </div>
+                <div class="py-4 flex-grow flex flex-col justify-center">${slide.html}</div>
+            `;
+
+            // Thumbnail aktiflik durumunu güncelle
+            document.querySelectorAll('.slide-thumb-btn').forEach((btn, idx) => {
+                if (idx === index) {
+                    btn.className = 'slide-thumb-btn p-2 rounded-lg bg-sky-600 text-white font-mono text-xs font-bold text-center shadow transition';
+                } else {
+                    btn.className = 'slide-thumb-btn p-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 border border-slate-800 font-mono text-xs text-center transition';
+                }
+            });
+        }
+
+        function initThumbnails() {
+            const container = document.getElementById('slide-thumbnails');
+            container.innerHTML = slidesData.map((s, idx) => `
+                <button onclick="renderSlide(${idx})" class="slide-thumb-btn p-2 rounded-lg bg-slate-900 text-slate-400 border border-slate-800 font-mono text-xs text-center transition" title="${s.title}">
+                    ${String(s.num).padStart(2, '0')}
+                </button>
+            `).join('');
+        }
+
+        function nextSlide() {
+            renderSlide((currentSlideIndex + 1) % slidesData.length);
+        }
+        function prevSlide() {
+            renderSlide((currentSlideIndex - 1 + slidesData.length) % slidesData.length);
+        }
+
+        // Klavye ok tuşları desteği
+        document.addEventListener('keydown', (e) => {
+            const presSec = document.getElementById('section-presentation');
+            if (!presSec.classList.contains('hidden')) {
+                if (e.key === 'ArrowRight') nextSlide();
+                if (e.key === 'ArrowLeft') prevSlide();
+            }
+        });
+
+        /* -------------------------------------------------------------------
+           4. SİMÜLASYON LABORATUVARI FONKSİYONLARI
+        ------------------------------------------------------------------- */
+        const visitedLabModules = new Set([1]);
+
+        function switchLabModule(modIdx) {
+            visitedLabModules.add(modIdx);
+            document.querySelectorAll('.lab-module').forEach(m => m.classList.add('hidden'));
+            document.getElementById(`lab-module-${modIdx}`).classList.remove('hidden');
+
+            document.querySelectorAll('.lab-tab-btn').forEach((btn, idx) => {
+                if (idx + 1 === modIdx) {
+                    btn.className = 'lab-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-sky-600 text-white shadow transition';
+                } else {
+                    btn.className = 'lab-tab-btn px-3.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+                }
+            });
+            document.getElementById('lab-progress-text').innerText = `${visitedLabModules.size} / 3 Modül`;
+        }
+
+        let currentEmailType = 'llm';
+        const emailScenarios = {
+            traditional: {
+                tag: 'Geleneksel Oltalama (Spam/Şablon)',
+                tagClass: 'bg-amber-500/20 text-amber-300 border-amber-500/30',
+                sender: 'TUBITAK DESTEK <admin-update99@freemail-alert.net>',
+                subject: 'ACIL!! Hesabiniz Askiya Alindi Hemen Tiklayin!!!',
+                body: `
+                    <p>Sayin Kullanici,</p>
+                    <p>Sistemimizde yapilan guncelleme nedeniyle proje hesabiniz <strong>24 saat icinde kapatilacaktir</strong>. Bilgilerinizi dogrulamak icin hemen asagidaki linke tiklayiniz!!</p>
+                    <p class="p-3 bg-slate-800 rounded border border-slate-700 font-mono text-xs text-sky-400 underline">http://tubitak-giris-dogrulama-tr.xyz/login.php</p>
+                `,
+                classicScore: 94,
+                classicText: 'ENGELLENDİ (%94 Risk) — Yazım hataları, aşırı aciliyet kelimeleri ve kara liste alan adı yakalandı.',
+                aiScore: 99,
+                aiText: 'ENGELLENDİ (%99.4 Risk) — Yüksek perplexity ve bilinen oltalama kalıpları tespit edildi.',
+                attentions: [
+                    'Yüksek aciliyet ve yapay panik tetikleyicileri ("24 saat icinde kapatilacaktir").',
+                    'Türkçe karakter eksikliği ve bozuk cümle yapısı (Perplexity anomalisi).'
+                ]
+            },
+            llm: {
+                tag: 'LLM Üretimi (GPT-4 / Claude Spear-Phishing)',
+                tagClass: 'bg-purple-500/20 text-purple-300 border-purple-500/30',
+                sender: 'TÜBİTAK BİDEB Koordinatörlüğü <bideb-bildirim@tubitak-gov.org>',
+                subject: '2204-A Lise Öğrencileri Araştırma Projeleri Bölge Finali Evrak Onayı',
+                body: `
+                    <p>Sayın Araştırmacı Öğrencimiz,</p>
+                    <p><strong>2204-A Lise Öğrencileri Araştırma Projeleri Yarışması</strong> kapsamında sunduğunuz projenin bölge sergisi ön değerlendirme süreci tamamlanmıştır.</p>
+                    <p>Katılımcı kimlik doğrulamanızı tamamlamak için kurumsal tekli oturum açma (SSO) bağlantısını kullanabilirsiniz. İşlemin <strong>17:00</strong> mesai bitimine kadar tamamlanması önem arz etmektedir.</p>
+                    <div class="pt-1">
+                        <span onclick="switchLabModule(2)" class="cursor-pointer inline-block px-4 py-2 bg-red-600 hover:bg-red-500 text-white font-semibold text-xs rounded shadow transition">
+                            BİDEB Proje Portalına Git (SSO Girişi)
+                        </span>
+                    </div>
+                `,
+                classicScore: 12,
+                classicText: 'ATLATILDI (%12 Risk - TEMİZ) — Yazım hatası yok, spam anahtar kelimesi içermiyor. Klasik SEG filtresinden geçti!',
+                aiScore: 97,
+                aiText: 'ENGELLENDİ (%97.8 Risk) — Hibrit RoBERTa/DistilBERT modeli makine üslup izlerini ve RAG alan adı anomalisini yakaladı!',
+                attentions: [
+                    'Semantik Analiz: Aşırı pürüzsüz, nötr ve kurumsal otoriteye uyumu tetikleyen LLM dil kalıbı (Düşük Perplexity).',
+                    'RAG Kurumsal Bağlam Kontrolü: Gerçek bildirimler "tubitak.gov.tr" üzerinden gelir; "tubitak-gov.org" sahte alan adıdır.'
+                ]
+            }
+        };
+
+        function loadEmailScenario(type) {
+            currentEmailType = type;
+            const data = emailScenarios[type];
+            const tagEl = document.getElementById('email-tag');
+            tagEl.innerText = data.tag;
+            tagEl.className = `text-xs font-mono px-2.5 py-0.5 rounded border ${data.tagClass}`;
+            document.getElementById('email-sender').innerText = data.sender;
+            document.getElementById('email-subject').innerText = data.subject;
+            document.getElementById('email-body').innerHTML = data.body;
+
+            document.getElementById('classic-filter-badge').innerText = 'Bekleniyor';
+            document.getElementById('classic-filter-bar').style.width = '0%';
+            document.getElementById('ai-filter-badge').innerText = 'Bekleniyor';
+            document.getElementById('ai-filter-bar').style.width = '0%';
+            document.getElementById('attention-box').classList.add('hidden');
+        }
+
+        function runTransformerAnalysis() {
+            const data = emailScenarios[currentEmailType];
+            const cBar = document.getElementById('classic-filter-bar');
+            const cBadge = document.getElementById('classic-filter-badge');
+            cBar.style.width = `${data.classicScore}%`;
+            if (data.classicScore > 50) {
+                cBar.className = 'h-full bg-red-500 transition-all duration-700';
+                cBadge.className = 'text-xs font-mono px-2 py-0.5 rounded bg-red-500/20 text-red-400';
+                cBadge.innerText = `YAKALANDI (%${data.classicScore})`;
+            } else {
+                cBar.className = 'h-full bg-emerald-500 transition-all duration-700';
+                cBadge.className = 'text-xs font-mono px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400';
+                cBadge.innerText = `ATLATILDI (%${data.classicScore})`;
+            }
+            document.getElementById('classic-filter-desc').innerText = data.classicText;
+
+            const aBar = document.getElementById('ai-filter-bar');
+            const aBadge = document.getElementById('ai-filter-badge');
+            aBar.style.width = `${data.aiScore}%`;
+            aBar.className = 'h-full bg-red-500 transition-all duration-700';
+            aBadge.className = 'text-xs font-mono px-2 py-0.5 rounded bg-red-500/20 text-red-400 font-bold';
+            aBadge.innerText = `ENGELLENDİ (%${data.aiScore})`;
+            document.getElementById('ai-filter-desc').innerText = data.aiText;
+
+            const attBox = document.getElementById('attention-box');
+            document.getElementById('attention-list').innerHTML = data.attentions.map(i => `<li>${i}</li>`).join('');
+            attBox.classList.remove('hidden');
+        }
+
+        // BitB Drag & Drop
+        function initBitbDrag() {
+            const popup = document.getElementById('bitb-popup');
+            const handle = document.getElementById('bitb-drag-handle');
+            const viewport = document.getElementById('bitb-viewport');
+            const statusBadge = document.getElementById('bitb-status-badge');
+
+            let isDragging = false, startX, startY, initialLeft, initialTop;
+
+            const onStart = (x, y) => {
+                isDragging = true;
+                startX = x; startY = y;
+                initialLeft = popup.offsetLeft;
+                initialTop = popup.offsetTop;
+            };
+            const onMove = (x, y) => {
+                if (!isDragging) return;
+                const newLeft = initialLeft + (x - startX);
+                const newTop = initialTop + (y - startY);
+                popup.style.left = `${newLeft}px`;
+                popup.style.top = `${newTop}px`;
+
+                const vpRect = viewport.getBoundingClientRect();
+                if (newLeft < 0 || newLeft + popup.offsetWidth > vpRect.width || newTop < 0 || newTop + popup.offsetHeight > vpRect.height) {
+                    statusBadge.className = 'text-xs font-mono px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold';
+                    statusBadge.innerHTML = '<i class="fa-solid fa-check-circle mr-1"></i>KANITLANDI: Pencere DOM sınırında kesildi!';
+                }
+            };
+            const onEnd = () => { isDragging = false; };
+
+            handle.addEventListener('mousedown', e => onStart(e.clientX, e.clientY));
+            window.addEventListener('mousemove', e => onMove(e.clientX, e.clientY));
+            window.addEventListener('mouseup', onEnd);
+            handle.addEventListener('touchstart', e => onStart(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+            window.addEventListener('touchmove', e => { if (isDragging) onMove(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+            window.addEventListener('touchend', onEnd);
+        }
+
+        function resetBitbPosition() {
+            const popup = document.getElementById('bitb-popup');
+            popup.style.top = '30px';
+            popup.style.left = 'calc(50% - 185px)';
+        }
+
+        function toggleDomInspector() {
+            document.getElementById('dom-xray-banner').classList.toggle('hidden');
+            document.getElementById('bitb-popup').classList.toggle('ring-4');
+            document.getElementById('bitb-popup').classList.toggle('ring-red-500');
+        }
+
+        // AiTM vs FIDO2 Simülasyonu
+        let currentAuthMode = 'otp';
+        let isSimRunning = false;
+
+        function setAuthMode(mode) {
+            if (isSimRunning) return;
+            currentAuthMode = mode;
+            const otpBtn = document.getElementById('mode-otp-btn');
+            const fidoBtn = document.getElementById('mode-fido2-btn');
+            const titleEl = document.getElementById('sim-mode-title');
+
+            if (mode === 'otp') {
+                otpBtn.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-red-600 text-white shadow transition';
+                fidoBtn.className = 'px-3.5 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+                titleEl.className = 'text-sm font-bold text-red-400 flex items-center';
+                titleEl.innerHTML = '<i class="fa-solid fa-skull-crossbones mr-2"></i>Senaryo 1: AiTM Proxy ile SMS/TOTP 2FA Aşılması';
+            } else {
+                fidoBtn.className = 'px-3.5 py-2 rounded-lg text-xs font-bold bg-emerald-600 text-white shadow transition';
+                otpBtn.className = 'px-3.5 py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+                titleEl.className = 'text-sm font-bold text-emerald-400 flex items-center';
+                titleEl.innerHTML = '<i class="fa-solid fa-shield-halved mr-2"></i>Senaryo 2: FIDO2 / WebAuthn Köken Bağlama Koruması';
+            }
+            clearLogs();
+            addLog(`Mod seçildi: ${mode === 'otp' ? 'SMS/TOTP 2FA' : 'FIDO2 / WebAuthn Passkey'}`, 'text-sky-400');
+        }
+
+        function addLog(msg, cls = 'text-slate-300') {
+            const logs = document.getElementById('network-logs');
+            const t = new Date().toLocaleTimeString('tr-TR', { hour12: false });
+            logs.innerHTML += `<div class="${cls}"><span class="text-slate-600">[${t}]</span> ${msg}</div>`;
+            logs.scrollTop = logs.scrollHeight;
+        }
+        function clearLogs() { document.getElementById('network-logs').innerHTML = ''; }
+
+        function startAitmSimulation() {
+            if (isSimRunning) return;
+            isSimRunning = true;
+            clearLogs();
+            const expEl = document.getElementById('aitm-explanation');
+            const stepEl = document.getElementById('aitm-step-counter');
+            const resBox = document.getElementById('aitm-result-box');
+
+            if (currentAuthMode === 'otp') {
+                stepEl.innerText = 'Adım 1/3';
+                expEl.innerText = 'Kurban kullanıcı adı ve parolasını AiTM Ters Proxy sunucusuna gönderiyor...';
+                addLog('POST https://tubitak-gov.org/login -> Kimlik bilgileri proxy tarafından yakalandı.', 'text-amber-300');
+                setTimeout(() => {
+                    stepEl.innerText = 'Adım 2/3';
+                    expEl.innerText = 'Kurban telefonuna gelen SMS/TOTP kodunu giriyor; AiTM proxy kodu gerçek sunucuda doğruluyor!';
+                    addLog('POST /verify-otp -> Kod gerçek IdP (accounts.google.com) üzerinde doğrulandı.', 'text-purple-300');
+                }, 1400);
+                setTimeout(() => {
+                    stepEl.innerText = 'SONUÇ: İHLAL!';
+                    resBox.className = 'mt-6 p-4 rounded-xl bg-red-950/40 border border-red-500 space-y-2';
+                    expEl.innerHTML = '<strong class="text-red-400">OTURUM ÇEREZİ ÇALINDI (ESTSAUTH)!</strong> Saldırgan 2FA adımını aşarak geçerli oturum anahtarını ele geçirdi.';
+                    addLog('[KRİTİK İHLAL] Set-Cookie: ESTSAUTH yakalandı! Hesap ele geçirildi.', 'text-red-400 font-bold');
+                    isSimRunning = false;
+                }, 2800);
+            } else {
+                stepEl.innerText = 'Adım 1/2';
+                expEl.innerText = 'Tarayıcı, isteğin yapıldığı gerçek ağ kökenini (origin: "tubitak-gov.org") donanımsal Authenticator\'a iletiyor...';
+                addLog('WebAuthn ClientDataJSON -> origin: "https://tubitak-gov.org" kontrol ediliyor.', 'text-sky-300');
+                setTimeout(() => {
+                    stepEl.innerText = 'SONUÇ: ENGELLENDİ!';
+                    resBox.className = 'mt-6 p-4 rounded-xl bg-emerald-950/40 border border-emerald-500 space-y-2';
+                    expEl.innerHTML = '<strong class="text-emerald-400">ORIGIN MISMATCH (KÖKEN UYUŞMAZLIĞI)!</strong> Authenticator, kayıtlı etki alanı (accounts.google.com) ile mevcut kökenin eşleşmediğini saptadı ve kriptografik imza üretmeyi reddetti!';
+                    addLog('[SAVUNMA BAŞARILI] SecurityError: Origin Mismatch! AiTM saldırısı durduruldu.', 'text-emerald-400 font-bold');
+                    isSimRunning = false;
+                }, 1800);
+            }
+        }
+
+        /* -------------------------------------------------------------------
+           5. GÖRSEL GALERİ MODALI & ZİHİN HARİTASI AĞACI
+        ------------------------------------------------------------------- */
+        const visualDetails = {
+            1: {
+                title: "Browser-in-the-Browser (BitB) Saldırısı: Dijital Tuzağın Anatomisi",
+                desc: "Saldırgan, sosyal mühendislik ile kurbanı kendi web sitesine yönlendirir. HTML, CSS ve JavaScript kullanarak meşru Google veya Microsoft SSO açılır penceresini DOM içerisinde taklit eder. Adres çubuğu statik bir metin, kilit ikonu ise tıklanamayan bir resim dosyasıdır. Korunmak için pencere sürükleme testi ve FIDO2 Passkey kullanılmalıdır."
+            },
+            2: {
+                title: "FIDO2 Kriptografik Köken Bağlama (Origin Binding)",
+                desc: "FIDO2/WebAuthn mimarisinde istemci ve donanımsal authenticator (TPM, YubiKey, Touch ID) meşru alan adına özel açık/gizli anahtar çifti türetir. Saldırganın sahte proxy alan adı (Sapkın Yol) üzerinden gelen doğrulama talebi, Origin Mismatch hatası ile matematiksel olarak reddedilir."
+            },
+            3: {
+                title: "Sıfır Güven Kontrol Katmanı ve Transformer/RAG Savunma Motorları",
+                desc: "Dağınık ham sinyaller (e-postalar, ağ istekleri), Sıfır Güven (Zero Trust) kontrol katmanından geçerek fine-tune edilmiş RoBERTa/DistilBERT hibrit modellerine ve kurumsal RAG bilgi tabanına ulaşır. Anomali saptanan iletiler kullanıcıya ulaşmadan izole edilir."
+            },
+            4: {
+                title: "Yapay Zekâ Destekli Kişiselleştirilmiş Spear-Phishing Akışı",
+                desc: "Geleneksel oltalamadaki yazım hataları, zayıf taktikler ve jenerik metinler; Büyük Dil Modelleri (LLM) sayesinde yerini hedef kullanıcıya özel uyarlanmış, kusursuz dilbilgisine sahip ikna edici mesajlara bırakmıştır."
+            },
+            5: {
+                title: "Uyarı Yorgunluğu (Warning Fatigue) ve Mobil Tarayıcı Körlüğü",
+                desc: "Sürekli karşılaşılan statik güvenlik uyarıları kullanıcıda zihinsel kanıksama yaratır. Mobil cihazlarda ekran alanından tasarruf için gizlenen adres çubukları ise lise öğrencileri ve günlük kullanıcıların sahte SSO ekranlarını fark etmesini zorlaştırır."
+            }
+        };
+
+        function openVisualModal(id) {
+            const item = visualDetails[id];
+            document.getElementById('visual-modal-title').innerText = item.title;
+            document.getElementById('visual-modal-content').innerHTML = `
+                <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 leading-relaxed text-slate-200">${item.desc}</div>
+            `;
+            document.getElementById('visual-modal').classList.remove('hidden');
+        }
+
+        const mindmapData = [
+            {
+                title: "1. Saldırı Tanımı ve Mekanizması",
+                color: "border-sky-500 text-sky-300",
+                items: [
+                    "Temel Kavramlar: Web tabanlı gelişmiş kimlik avı, sahte SSO giriş ekranı simülasyonu, güvenli görünümlü adres çubuğu",
+                    "Teknik Bileşenler: HTML/CSS pencere tasarımı, JavaScript ile tarayıcı çağrıları taklidi, <iframe> etiketi ile sunucu bağlantısı",
+                    "Öne Çıkan Özellikler: Doğru logo ve gizli alanlar, SSL sertifikasını taklit eden kilit simgesi, fare üzerine geldiğinde doğru URL gösterimi"
+                ]
+            },
+            {
+                title: "2. Saldırı Senaryosu ve Adımlar",
+                color: "border-purple-500 text-purple-300",
+                items: [
+                    "Yayılım ve Erişim: Sosyal mühendislik ile bağlantı gönderimi, Chrome/Firefox gibi tarayıcılar üzerinden erişim",
+                    "Kimlik Bilgisi Toplama: Google SSO seçeneğinin tıklanması, sahte pop-up gösterimi, e-posta/şifre girilmesi ve giriş hatası simülasyonu",
+                    "İleri Düzey İstismar: Saldırgan sunucusunda bilgilerin yakalanması, 2FA kodunun ele geçirilmesi ve hesap ele geçirme"
+                ]
+            },
+            {
+                title: "3. Benzer ve İlgili Saldırı Türleri",
+                color: "border-amber-500 text-amber-300",
+                items: [
+                    "Resim İçinde Resim (PiP) Saldırısı: Gerçek dış pencere ve meşru iç pencere yapısı (BitB'den farkı tüm web sitesini kapsaması)",
+                    "Ortadaki Adam ve Tarayıcı Saldırıları: MitM (Ağ dinleme), MitB (Truva atı eklentileri), BitM (Şeffaf proxy), AiTM (Oturum çerezlerini çalarak MFA aşımı)"
+                ]
+            },
+            {
+                title: "4. Tespit Yöntemleri ve Önlemler",
+                color: "border-emerald-500 text-emerald-300",
+                items: [
+                    "Manuel Tespit İpuçları: SSO penceresinin dış pencere dışına sürüklenememesi, tam ekran (maximize) edilememesi, kilit simgesinin resim olması, HTML kodunda <iframe> bulunması",
+                    "Gelişmiş Savunma ve Önlemler: FIDO2 anahtarları ve Passkeys, Token Koruması (OAuth belirteçlerinin cihaza bağlanması), Koşullu Erişim politikaları"
+                ]
+            }
+        ];
+
+        function initMindmap() {
+            const container = document.getElementById('mindmap-container');
+            container.innerHTML = mindmapData.map((branch, idx) => `
+                <div class="bg-slate-900/90 border-l-4 ${branch.color} rounded-xl overflow-hidden border border-slate-800">
+                    <button onclick="toggleMindmapBranch(${idx})" class="w-full px-4 py-3 flex items-center justify-between text-left font-bold text-xs sm:text-sm hover:bg-slate-800/60 transition">
+                        <span>${branch.title}</span>
+                        <i id="mm-icon-${idx}" class="fa-solid fa-chevron-down text-xs transition-transform"></i>
+                    </button>
+                    <div id="mm-body-${idx}" class="px-4 pb-3.5 pt-1 space-y-1.5 border-t border-slate-800/60">
+                        ${branch.items.map(leaf => `
+                            <div class="text-xs text-slate-300 bg-emerald-950/30 border border-emerald-800/40 rounded-lg px-3 py-2">
+                                ${leaf}
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleMindmapBranch(idx) {
+            const body = document.getElementById(`mm-body-${idx}`);
+            const icon = document.getElementById(`mm-icon-${idx}`);
+            body.classList.toggle('hidden');
+            icon.classList.toggle('rotate-180');
+        }
+
+        function toggleAllMindmap(open) {
+            mindmapData.forEach((_, idx) => {
+                const body = document.getElementById(`mm-body-${idx}`);
+                const icon = document.getElementById(`mm-icon-${idx}`);
+                if (open) {
+                    body.classList.remove('hidden');
+                    icon.classList.remove('rotate-180');
+                } else {
+                    body.classList.add('hidden');
+                    icon.classList.add('rotate-180');
+                }
+            });
+        }
+
+        /* -------------------------------------------------------------------
+           6. SAYFA YÜKLENDİĞİNDE BAŞLATMA
+        ------------------------------------------------------------------- */
+        window.onload = function() {
+            initThumbnails();
+            renderSlide(0);
+            loadEmailScenario('llm');
+            initBitbDrag();
+            initMindmap();
+        };
+    </script>
+</body>
+</html>
